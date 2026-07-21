@@ -1,0 +1,36 @@
+{
+  "name": "@openagenet/oan-third-party-node-admission-test-kit",
+  "version": "0.1.0-alpha.0",
+  "description": "TypeScript CLI and library for OAN third-party Registrar and Discovery node admission self-checks.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "bin": {
+    "oan-node-admission-test": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "data",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "dev": "tsx src/cli/index.ts",
+    "self-check": "tsx src/cli/index.ts self-check"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.14",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.10"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "profile": "self-check",
+  "node": {
+    "id": "example-registrar",
+    "role": "registrar",
+    "baseUrl": "https://registrar.example.org",
+    "expectedAuthorizedDomains": ["*"]
+  },
+  "execution": {
+    "allowNetwork": false,
+    "timeoutMs": 10000
+  }
+}

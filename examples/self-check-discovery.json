@@ -1,0 +1,17 @@
+{
+  "profile": "self-check",
+  "node": {
+    "id": "example-discovery",
+    "role": "discovery",
+    "baseUrl": "https://discovery.example.org",
+    "expectedAuthorizedDomains": [
+      "technology",
+      "trust_and_safety",
+      "research_and_development"
+    ]
+  },
+  "execution": {
+    "allowNetwork": false,
+    "timeoutMs": 10000
+  }
+}
