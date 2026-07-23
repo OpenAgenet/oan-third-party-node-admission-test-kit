@@ -14,7 +14,6 @@ export type AdmissionReport = {
   summary: {
     pass: number;
     fail: number;
-    skip: number;
     total: number;
     outcome: "pass" | "fail";
   };

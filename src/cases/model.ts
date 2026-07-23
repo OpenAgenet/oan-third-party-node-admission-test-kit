@@ -5,12 +5,14 @@
 
 import type { NodeAdmissionConfig } from "../config/schema.js";
 
-export type CaseStatus = "pass" | "fail" | "skip";
+export type CaseStatus = "pass" | "fail";
 
 export type CaseResult = {
   id: string;
   title: string;
   status: CaseStatus;
+  passed: boolean;
+  verdict: "PASS" | "FAIL";
   message: string;
   evidence?: unknown;
 };
@@ -26,14 +28,10 @@ export type CaseContext = {
 };
 
 export function pass(id: string, title: string, message: string, evidence?: unknown): CaseResult {
-  return { id, title, status: "pass", message, evidence };
+  return { id, title, status: "pass", passed: true, verdict: "PASS", message, evidence };
 }
 
 export function fail(id: string, title: string, message: string, evidence?: unknown): CaseResult {
-  return { id, title, status: "fail", message, evidence };
-}
-
-export function skip(id: string, title: string, message: string, evidence?: unknown): CaseResult {
-  return { id, title, status: "skip", message, evidence };
+  return { id, title, status: "fail", passed: false, verdict: "FAIL", message, evidence };
 }
 

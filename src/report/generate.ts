@@ -15,11 +15,10 @@ const moduleDir = dirname(fileURLToPath(import.meta.url));
 
 export function generateReport(config: NodeAdmissionConfig, results: CaseResult[]): AdmissionReport {
   const summary = {
-    pass: results.filter((result) => result.status === "pass").length,
-    fail: results.filter((result) => result.status === "fail").length,
-    skip: results.filter((result) => result.status === "skip").length,
+    pass: results.filter((result) => result.passed).length,
+    fail: results.filter((result) => !result.passed).length,
     total: results.length,
-    outcome: results.some((result) => result.status === "fail") ? "fail" as const : "pass" as const,
+    outcome: results.some((result) => !result.passed) ? "fail" as const : "pass" as const,
   };
   const partial = {
     kitVersion: readPackageVersion(),

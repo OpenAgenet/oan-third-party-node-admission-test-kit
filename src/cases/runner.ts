@@ -16,6 +16,8 @@ export async function runCases(config: NodeAdmissionConfig, cases: TestCase[]): 
         id: testCase.id,
         title: testCase.title,
         status: "fail",
+        passed: false,
+        verdict: "FAIL",
         message: error instanceof Error ? error.message : String(error),
       });
     }

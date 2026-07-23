@@ -4,11 +4,12 @@
 // Email: xujinliang@caict.ac.cn
 
 import { resolveEndpoint } from "../config/endpointResolver.js";
+import type { NodeAdmissionConfig } from "../config/schema.js";
 import { AuthorizedDomainSet, MAX_CONCRETE_AUTHORIZED_DOMAINS } from "../domain/authorizedDomains.js";
 import { childDomains, flattenDomains, loadBundledTaxonomy } from "../domain/taxonomy.js";
 import { getWithEvidence } from "../http/client.js";
 import type { TestCase } from "./model.js";
-import { fail, pass, skip } from "./model.js";
+import { fail, pass } from "./model.js";
 
 const domains = new AuthorizedDomainSet();
 const taxonomy = loadBundledTaxonomy();
@@ -96,7 +97,11 @@ export const selfCheckCases: TestCase[] = [
     run: async ({ config }) => {
       const url = resolveEndpoint(config, "health");
       if (!config.execution.allowNetwork || !url) {
-        return skip("endpoint.health", "Health endpoint is reachable when network checks are enabled", "Network check disabled or no health endpoint configured.");
+        return fail("endpoint.health", "Health endpoint is reachable when network checks are enabled", "Network check disabled or no health endpoint configured.", {
+          reasonCode: "PRECONDITION_FAILED",
+          allowNetwork: config.execution.allowNetwork,
+          hasHealthEndpoint: Boolean(url),
+        });
       }
       const evidence = await getWithEvidence(url, config.execution.timeoutMs);
       return evidence.ok
@@ -105,4 +110,13 @@ export const selfCheckCases: TestCase[] = [
     },
   },
 ];
+
+export function selectSelfCheckCases(config: NodeAdmissionConfig): TestCase[] {
+  return selfCheckCases.filter((testCase) => {
+    if (testCase.id !== "endpoint.health") {
+      return true;
+    }
+    return config.execution.allowNetwork && Boolean(resolveEndpoint(config, "health"));
+  });
+}
 

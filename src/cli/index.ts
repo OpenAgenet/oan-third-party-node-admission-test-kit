@@ -5,7 +5,7 @@
 // Email: xujinliang@caict.ac.cn
 import { Command } from "commander";
 import { loadConfig } from "../config/loadConfig.js";
-import { selfCheckCases } from "../cases/selfCheck.js";
+import { selectSelfCheckCases } from "../cases/selfCheck.js";
 import { runCases } from "../cases/runner.js";
 import { generateReport } from "../report/generate.js";
 import { writeReport } from "../report/writeReport.js";
@@ -24,7 +24,7 @@ program
   .option("-o, --out <dir>", "Output report directory.", "reports/self-check")
   .action(async (options: { config: string; out: string }) => {
     const config = loadConfig(options.config);
-    const results = await runCases(config, selfCheckCases);
+    const results = await runCases(config, selectSelfCheckCases(config));
     const report = generateReport(config, results);
     writeReport(options.out, report);
     console.log(`Wrote ${options.out}/report.json and ${options.out}/report.md`);

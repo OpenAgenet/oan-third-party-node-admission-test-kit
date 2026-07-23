@@ -79,6 +79,13 @@ The command writes:
 - `report.json`
 - `report.md`
 
+Every executed case has an explicit binary outcome in the JSON report:
+`passed: true` with `verdict: "PASS"`, or `passed: false` with
+`verdict: "FAIL"`. Non-blocking warnings may be recorded as diagnostics, but
+they do not replace the case verdict. Missing configuration, fixtures, or
+preconditions are reported as failed cases with reason evidence rather than as
+skipped cases.
+
 `reference` and `formal` currently exit with code `2` and a clear V1-alpha
 message.
 
