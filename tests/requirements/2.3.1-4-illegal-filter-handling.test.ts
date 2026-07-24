@@ -7,8 +7,8 @@ import { describe, it } from "vitest";
 import { expectFixtureCasesPass, expectRequirementCheckPass } from "./requirementCheckHelper.js";
 
 describe("2.3.1-4 illegal-filter-handling", () => {
-  it("passes REQ-2.3.1-04", async () => {
-    await expectRequirementCheckPass("REQ-2.3.1-04");
+  it("passes REQ-2.3.1-04-非法过滤条件样例", async () => {
+    await expectRequirementCheckPass("REQ-2.3.1-04-非法过滤条件样例");
     await expectFixtureCasesPass([
       "fixture.discovery.rejects-invalid-filter",
       "fixture.discovery.rejects-invalid-capability-tag",

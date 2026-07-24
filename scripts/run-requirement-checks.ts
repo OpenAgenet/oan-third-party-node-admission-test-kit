@@ -14,11 +14,14 @@ import { writeReport } from "../src/report/writeReport.js";
 import { sha256Json } from "../src/utils/hash.js";
 import { evaluateRequirementChecks } from "../src/requirements/evaluateRequirementChecks.js";
 import { renderRequirementCheckMarkdown } from "../src/requirements/markdown.js";
+import { requirementTestFilePrefix, selectRequirementChecks } from "../src/requirements/selection.js";
 
 const fixturesRoot = resolve("fixtures/v1-alpha");
 const outRoot = resolve("reports/fixtures-v1-alpha");
 const reportDir = resolve(outRoot, "closed-loop-fixture-evaluation");
 const requirementsDir = resolve(outRoot, "requirements");
+const requestedIds = process.argv.slice(2);
+const selectedChecks = selectRequirementChecks(requestedIds);
 const config = loadConfig(resolve(fixturesRoot, "configs/reference-registrar.local.json"));
 const fixturePackage = loadFixturePackage(fixturesRoot);
 
@@ -38,6 +41,7 @@ const requirementReport = evaluateRequirementChecks({
     "README.md",
     "EVALUATION_PACKAGE.md",
     "package.json",
+    "scripts/run-evaluation-check.ts",
     "src/config/endpointResolver.ts",
     "src/evidence/redact.ts",
     "src/report/markdown.ts",
@@ -50,14 +54,18 @@ const requirementReport = evaluateRequirementChecks({
     "fixtures/v1-alpha/configs/reference-discovery.local.json",
     "data/authorized_domain_taxonomy.v1.json",
   ]),
-});
+}, selectedChecks);
 
-writeFileSync(resolve(requirementsDir, "requirement-checks.json"), `${JSON.stringify(requirementReport, null, 2)}\n`, "utf8");
-writeFileSync(resolve(requirementsDir, "requirement-checks.md"), renderRequirementCheckMarkdown(requirementReport), "utf8");
+const reportName = selectedChecks.length === 1
+  ? `requirement-check-${requirementTestFilePrefix(selectedChecks[0].id).slice(0, -1)}`
+  : "requirement-checks";
+
+writeFileSync(resolve(requirementsDir, `${reportName}.json`), `${JSON.stringify(requirementReport, null, 2)}\n`, "utf8");
+writeFileSync(resolve(requirementsDir, `${reportName}.md`), renderRequirementCheckMarkdown(requirementReport), "utf8");
 
 console.log(`requirement checks: ${requirementReport.summary.outcome.toUpperCase()} (${requirementReport.summary.pass}/${requirementReport.summary.total} passed)`);
-console.log(`wrote ${resolve(requirementsDir, "requirement-checks.json")}`);
-console.log(`wrote ${resolve(requirementsDir, "requirement-checks.md")}`);
+console.log(`wrote ${resolve(requirementsDir, `${reportName}.json`)}`);
+console.log(`wrote ${resolve(requirementsDir, `${reportName}.md`)}`);
 
 process.exitCode = requirementReport.summary.outcome === "pass" ? 0 : 1;
 

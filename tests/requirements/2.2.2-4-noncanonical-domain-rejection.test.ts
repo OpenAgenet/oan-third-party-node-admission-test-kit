@@ -7,8 +7,8 @@ import { describe, it } from "vitest";
 import { expectFixtureCasesPass, expectRequirementCheckPass } from "./requirementCheckHelper.js";
 
 describe("2.2.2-4 noncanonical-domain-rejection", () => {
-  it("passes REQ-2.2.2-04", async () => {
-    await expectRequirementCheckPass("REQ-2.2.2-04");
+  it("passes REQ-2.2.2-04-非规范域拒绝", async () => {
+    await expectRequirementCheckPass("REQ-2.2.2-04-非规范域拒绝");
     await expectFixtureCasesPass([
       "fixture.domains.rejects-noncanonical",
       "fixture.domains.rejects-unknown-domain",

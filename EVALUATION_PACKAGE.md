@@ -49,7 +49,10 @@ npm install
 npm run evaluation:check
 ```
 
-The combined check is equivalent to:
+The combined check runs the following sequence: preparation checks, the 49
+formal requirement checks, evidence preparation, and post-checks. Preparation,
+evidence preparation, and post-check steps are not counted as the formal 49
+requirement checks:
 
 ```bash
 npm test
@@ -61,6 +64,19 @@ npm run requirements:check
 npm run build
 ```
 
+The evaluator may also run one selected formal requirement check by passing the
+full self-describing requirement ID or its unique short prefix:
+
+```bash
+npm run evaluation:check -- REQ-2.2.2-04-非规范域拒绝
+npm run evaluation:check -- REQ-2.2.2-04
+```
+
+Single-check mode runs only the matching Vitest file under
+`tests/requirements/` and generates a one-item PASS/FAIL requirement report.
+The selected report uses the canonical full requirement ID even when the short
+prefix is provided.
+
 The fixed fixture evaluation writes:
 
 ```text
@@ -69,6 +85,14 @@ reports/fixtures-v1-alpha/closed-loop-fixture-evaluation/report.md
 reports/fixtures-v1-alpha/repeatability/repeatability-report.json
 reports/fixtures-v1-alpha/requirements/requirement-checks.json
 reports/fixtures-v1-alpha/requirements/requirement-checks.md
+```
+
+Single-check mode writes a separate one-item report under the same requirements
+report directory, for example:
+
+```text
+reports/fixtures-v1-alpha/requirements/requirement-check-2.2.2-4.json
+reports/fixtures-v1-alpha/requirements/requirement-check-2.2.2-4.md
 ```
 
 Derived public fixtures can be regenerated locally with:
@@ -100,6 +124,9 @@ The V1-alpha package passes the independent fixed-fixture evaluation when:
 - Every result item has `passed: true` and `verdict: "PASS"`.
 - The generated requirement-check report has `summary.outcome` equal to `pass`
   and exactly `49` binary PASS/FAIL checks.
+- Preparation, evidence-preparation, repeatability, and build-validation
+  commands may print their own test counts. Those counts are internal
+  consistency checks and are not the number of formal requirement checks.
 - The `tests/requirements/` directory contains exactly one Vitest file for each
   requirement check. File names start with the indicator section and in-table
   order, for example `2.2.3-1-credential-sample-validation.test.ts`.

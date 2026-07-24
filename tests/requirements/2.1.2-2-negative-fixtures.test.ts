@@ -7,7 +7,7 @@ import { describe, it } from "vitest";
 import { expectRequirementCheckPass } from "./requirementCheckHelper.js";
 
 describe("2.1.2-2 negative-fixtures", () => {
-  it("passes REQ-2.1.2-02", async () => {
-    await expectRequirementCheckPass("REQ-2.1.2-02");
+  it("passes REQ-2.1.2-02-标准阴性fixtures", async () => {
+    await expectRequirementCheckPass("REQ-2.1.2-02-标准阴性fixtures");
   });
 });

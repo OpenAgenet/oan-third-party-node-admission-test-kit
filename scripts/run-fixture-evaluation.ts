@@ -27,7 +27,7 @@ const report = generateReport(config, results, fixturePackage);
 writeReport(reportDir, report);
 console.log(`fixture package: ${fixturePackage.manifest.packageId}@${fixturePackage.manifest.version}`);
 console.log(`fixture package hash: ${fixturePackage.packageHash}`);
-console.log(`report: ${report.summary.outcome.toUpperCase()} (${report.summary.pass}/${report.summary.total} passed)`);
+console.log(`fixture preparation: ${report.summary.outcome.toUpperCase()}`);
 console.log(`wrote ${reportDir}/report.json and ${reportDir}/report.md`);
 
 process.exitCode = report.summary.outcome === "pass" ? 0 : 1;

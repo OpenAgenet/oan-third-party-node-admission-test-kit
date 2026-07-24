@@ -7,7 +7,7 @@ import { describe, it } from "vitest";
 import { expectRequirementCheckPass } from "./requirementCheckHelper.js";
 
 describe("2.1.2-5 version-freeze", () => {
-  it("passes REQ-2.1.2-05", async () => {
-    await expectRequirementCheckPass("REQ-2.1.2-05");
+  it("passes REQ-2.1.2-05-版本冻结", async () => {
+    await expectRequirementCheckPass("REQ-2.1.2-05-版本冻结");
   });
 });

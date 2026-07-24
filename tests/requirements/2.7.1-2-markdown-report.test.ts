@@ -7,7 +7,7 @@ import { describe, it } from "vitest";
 import { expectRequirementCheckPass } from "./requirementCheckHelper.js";
 
 describe("2.7.1-2 markdown-report", () => {
-  it("passes REQ-2.7.1-02", async () => {
-    await expectRequirementCheckPass("REQ-2.7.1-02");
+  it("passes REQ-2.7.1-02-Markdown报告", async () => {
+    await expectRequirementCheckPass("REQ-2.7.1-02-Markdown报告");
   });
 });

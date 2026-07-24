@@ -22,14 +22,14 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "vitest run tests/authorizedDomains.test.ts tests/config.test.ts tests/redact.test.ts tests/runnerReport.test.ts",
+    "test": "vitest run tests/authorizedDomains.test.ts tests/config.test.ts tests/redact.test.ts tests/runnerReport.test.ts tests/requirementSelection.test.ts",
     "test:fixtures": "vitest run tests/fixture",
-    "test:requirements": "vitest run tests/requirements",
+    "test:requirements": "tsx scripts/run-requirement-tests.ts",
     "fixture:evaluate": "tsx scripts/run-fixture-evaluation.ts",
     "evaluation:repeat": "tsx scripts/run-repeat-evaluation.ts",
     "requirements:check": "tsx scripts/run-requirement-checks.ts",
     "fixture:generate-derived": "tsx scripts/generate-derived-fixtures.ts",
-    "evaluation:check": "npm test && npm run test:fixtures && npm run test:requirements && npm run fixture:evaluate && npm run evaluation:repeat && npm run requirements:check && npm run build",
+    "evaluation:check": "tsx scripts/run-evaluation-check.ts",
     "dev": "tsx src/cli/index.ts",
     "self-check": "tsx src/cli/index.ts self-check"
   },

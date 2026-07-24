@@ -7,8 +7,8 @@ import { describe, it } from "vitest";
 import { expectFixtureCasesPass, expectRequirementCheckPass } from "./requirementCheckHelper.js";
 
 describe("2.5.1-2 abnormal-input-handling", () => {
-  it("passes REQ-2.5.1-02", async () => {
-    await expectRequirementCheckPass("REQ-2.5.1-02");
+  it("passes REQ-2.5.1-02-异常输入处理", async () => {
+    await expectRequirementCheckPass("REQ-2.5.1-02-异常输入处理");
     await expectFixtureCasesPass([
       "fixture.discovery.rejects-malformed-json",
       "fixture.discovery.rejects-oversized-body",

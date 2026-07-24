@@ -69,7 +69,9 @@ npm install
 npm run evaluation:check
 ```
 
-`npm run evaluation:check` runs the full local evaluation flow:
+`npm run evaluation:check` runs the full local evaluation flow. The terminal
+output is divided into preparation steps, the 49 formal requirement checks,
+evidence preparation, and post-checks:
 
 ```bash
 npm test
@@ -84,6 +86,18 @@ npm run build
 The package passes the V1-alpha fixed-fixture evaluation when all commands exit
 with code `0`.
 
+To run one formal requirement check, pass either the full self-describing ID or
+its unique short prefix:
+
+```bash
+npm run evaluation:check -- REQ-2.2.2-04-非规范域拒绝
+npm run evaluation:check -- REQ-2.2.2-04
+```
+
+Single-check mode runs only the matching Vitest file under
+`tests/requirements/` and then generates a one-item PASS/FAIL requirement
+report. The report still uses the canonical full requirement ID.
+
 ## Main Commands
 
 | Command | Purpose |
@@ -95,7 +109,15 @@ with code `0`.
 | `npm run evaluation:repeat` | Re-runs fixture evaluation to verify deterministic output. |
 | `npm run requirements:check` | Generates the requirement-check report. |
 | `npm run build` | Compiles the TypeScript package. |
-| `npm run evaluation:check` | Runs the complete evaluation sequence. |
+| `npm run evaluation:check` | Runs the complete staged evaluation sequence. |
+| `npm run evaluation:check -- <REQ-ID>` | Runs one selected formal requirement check. |
+
+The `npm test` and `npm run test:fixtures` commands are preparation checks for
+the test kit and fixed fixtures. The `npm run fixture:evaluate` command prepares
+fixture evidence for the requirement report. The `npm run evaluation:repeat`
+and `npm run build` commands are post-checks. They are not counted as the formal
+49 requirement checks. The formal requirement checks are represented by
+`npm run test:requirements` and summarized by `npm run requirements:check`.
 
 ## Generated Reports
 
@@ -107,6 +129,13 @@ reports/fixtures-v1-alpha/closed-loop-fixture-evaluation/report.md
 reports/fixtures-v1-alpha/repeatability/repeatability-report.json
 reports/fixtures-v1-alpha/requirements/requirement-checks.json
 reports/fixtures-v1-alpha/requirements/requirement-checks.md
+```
+
+Single-check mode writes a separate one-item report, for example:
+
+```text
+reports/fixtures-v1-alpha/requirements/requirement-check-2.2.2-4.json
+reports/fixtures-v1-alpha/requirements/requirement-check-2.2.2-4.md
 ```
 
 The `reports/` directory is generated locally and is not committed.

@@ -53,7 +53,7 @@ const summary = {
 };
 
 writeFileSync(resolve(reportDir, "repeatability-report.json"), `${JSON.stringify(summary, null, 2)}\n`, "utf8");
-console.log(`repeatability: ${summary.outcome.toUpperCase()} (${repeatCount} runs, drift=${summary.driftCount})`);
+console.log(`fixture repeatability: ${summary.outcome.toUpperCase()} (${repeatCount} fixture-evaluation runs, drift=${summary.driftCount})`);
 console.log(`wrote ${resolve(reportDir, "repeatability-report.json")}`);
 
 process.exitCode = summary.outcome === "pass" ? 0 : 1;

@@ -7,8 +7,8 @@ import { describe, it } from "vitest";
 import { expectFixtureCasesPass, expectRequirementCheckPass } from "./requirementCheckHelper.js";
 
 describe("2.3.2-1 filter-boundary", () => {
-  it("passes REQ-2.3.2-01", async () => {
-    await expectRequirementCheckPass("REQ-2.3.2-01");
+  it("passes REQ-2.3.2-01-过滤条件边界", async () => {
+    await expectRequirementCheckPass("REQ-2.3.2-01-过滤条件边界");
     await expectFixtureCasesPass([
       "fixture.discovery.filters-by-domain-and-lifecycle",
       "fixture.discovery.rejects-invalid-filter",

@@ -4,10 +4,13 @@
 // Email: xujinliang@caict.ac.cn
 
 import { requirementChecks } from "./checks.js";
-import type { RequirementCheckContext, RequirementCheckReport, RequirementCheckResult } from "./model.js";
+import type { RequirementCheck, RequirementCheckContext, RequirementCheckReport, RequirementCheckResult } from "./model.js";
 
-export function evaluateRequirementChecks(context: RequirementCheckContext): RequirementCheckReport {
-  const results = requirementChecks.map((item): RequirementCheckResult => {
+export function evaluateRequirementChecks(
+  context: RequirementCheckContext,
+  checks: RequirementCheck[] = requirementChecks,
+): RequirementCheckReport {
+  const results = checks.map((item): RequirementCheckResult => {
     const passed = item.verify(context);
     return {
       id: item.id,

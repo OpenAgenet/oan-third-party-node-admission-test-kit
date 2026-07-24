@@ -7,8 +7,8 @@ import { describe, it } from "vitest";
 import { expectFixtureCasesPass, expectRequirementCheckPass } from "./requirementCheckHelper.js";
 
 describe("2.4.1-1 did-document-consistency-sample", () => {
-  it("passes REQ-2.4.1-01", async () => {
-    await expectRequirementCheckPass("REQ-2.4.1-01");
+  it("passes REQ-2.4.1-01-DID文档一致性样例", async () => {
+    await expectRequirementCheckPass("REQ-2.4.1-01-DID文档一致性样例");
     await expectFixtureCasesPass([
       "fixture.node.identity-consistent",
       "fixture.node.rejects-protocol-version-mismatch",

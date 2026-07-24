@@ -7,8 +7,8 @@ import { describe, it } from "vitest";
 import { expectFixtureCasesPass, expectRequirementCheckPass } from "./requirementCheckHelper.js";
 
 describe("2.2.1-1 identity-consistency-rule", () => {
-  it("passes REQ-2.2.1-01", async () => {
-    await expectRequirementCheckPass("REQ-2.2.1-01");
+  it("passes REQ-2.2.1-01-身份一致性规则", async () => {
+    await expectRequirementCheckPass("REQ-2.2.1-01-身份一致性规则");
     await expectFixtureCasesPass([
       "fixture.node.identity-consistent",
       "fixture.node.rejects-role-mismatch",

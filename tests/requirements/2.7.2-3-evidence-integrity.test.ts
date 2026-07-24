@@ -7,8 +7,8 @@ import { describe, it } from "vitest";
 import { expectFixtureCasesPass, expectRequirementCheckPass } from "./requirementCheckHelper.js";
 
 describe("2.7.2-3 evidence-integrity", () => {
-  it("passes REQ-2.7.2-03", async () => {
-    await expectRequirementCheckPass("REQ-2.7.2-03");
+  it("passes REQ-2.7.2-03-证据完整性", async () => {
+    await expectRequirementCheckPass("REQ-2.7.2-03-证据完整性");
     await expectFixtureCasesPass([
       "fixture.crypto.accepts-valid-signature",
       "fixture.crypto.rejects-tampered-payload",

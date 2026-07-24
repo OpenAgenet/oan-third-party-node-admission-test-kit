@@ -7,7 +7,7 @@ import { describe, it } from "vitest";
 import { expectRequirementCheckPass } from "./requirementCheckHelper.js";
 
 describe("2.4.2-1 active-state", () => {
-  it("passes REQ-2.4.2-01", async () => {
-    await expectRequirementCheckPass("REQ-2.4.2-01");
+  it("passes REQ-2.4.2-01-active状态样例", async () => {
+    await expectRequirementCheckPass("REQ-2.4.2-01-active状态样例");
   });
 });

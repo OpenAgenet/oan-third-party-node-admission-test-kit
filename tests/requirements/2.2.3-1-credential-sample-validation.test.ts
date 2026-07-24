@@ -7,8 +7,8 @@ import { describe, it } from "vitest";
 import { expectFixtureCasesPass, expectRequirementCheckPass } from "./requirementCheckHelper.js";
 
 describe("2.2.3-1 credential-sample-validation", () => {
-  it("passes REQ-2.2.3-01", async () => {
-    await expectRequirementCheckPass("REQ-2.2.3-01");
+  it("passes REQ-2.2.3-01-凭证样例校验", async () => {
+    await expectRequirementCheckPass("REQ-2.2.3-01-凭证样例校验");
     await expectFixtureCasesPass([
       "fixture.registrar.rejects-tampered-proof",
       "fixture.registrar.rejects-credential-subject-mismatch",

@@ -67,6 +67,7 @@ async function buildRequirementContext(): Promise<RequirementCheckContext> {
       "README.md",
       "EVALUATION_PACKAGE.md",
       "package.json",
+      "scripts/run-evaluation-check.ts",
       "src/config/endpointResolver.ts",
       "src/evidence/redact.ts",
       "src/report/markdown.ts",
