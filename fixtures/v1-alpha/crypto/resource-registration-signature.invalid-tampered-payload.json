@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "type": "OANResourceRegistrationCredentialSample",
+    "issuer": "did:oan:INRG:11111111111111111111111111111111",
+    "credentialSubject": {
+      "id": "did:oan:SKAA:22222222222222222222222222222222",
+      "resourceType": "skill",
+      "didDocumentHash": "sha256:2fc12d4f9b7b3b956a6f6d2a730d302ad321482d4fd1f3fd63bb926de74600f0",
+      "metadataHash": "sha256:55ad9578a9c8f5af5d3df0c64fe6621f6f53af4bf5613082422bb602c12d3028",
+      "packageHash": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "authorizedDomains": [
+        "technology.software_engineering"
+      ],
+      "lifecycleState": "active"
+    },
+    "issuanceDate": "2026-07-24T00:00:00.000Z"
+  },
+  "publicKeyJwk": {
+    "crv": "Ed25519",
+    "x": "RPl7mHctPboEatoFPG3tYKYCOYR3g_NtY2UEFUXxnwU",
+    "kty": "OKP"
+  },
+  "signature": "b3QEJ84zgBCgeVuUOOhIfB9R8OK-jy3IK4KjHAOhCy_c0RvcbwU_rq2dRGYFTapXUm5S3g0v574SE2xrJoGXAg",
+  "signatureEncoding": "base64url",
+  "algorithm": "Ed25519",
+  "expectedResult": {
+    "valid": false,
+    "reasonCode": "CRYPTO_SIGNATURE_INVALID"
+  },
+  "provenanceRef": "provenance/derived-fixture-source.json",
+  "expectedReasonCode": "CRYPTO_SIGNATURE_INVALID"
+}

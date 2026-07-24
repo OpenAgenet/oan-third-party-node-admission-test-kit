@@ -1,0 +1,601 @@
+{
+  "packageId": "oan-admission-fixtures-v1-alpha",
+  "version": "0.1.0-alpha.0",
+  "description": "Offline deterministic fixtures for evaluating the OAN third-party node admission test kit without running an OAN network.",
+  "taxonomy": {
+    "file": "../../data/authorized_domain_taxonomy.v1.json",
+    "snapshotHash": "sha256:c8d3f2c2a918776be57a3b5b8419ce10918a91ed4610eb570276700ddf41b1e0"
+  },
+  "cases": [
+    {
+      "id": "fixture.config.endpoint-resolution",
+      "title": "Endpoint resolution records baseUrl-derived node endpoints",
+      "level": "mandatory",
+      "requirement": "Configuration-driven baseUrl and explicit endpoint handling",
+      "evaluator": "config.endpoint-resolution",
+      "expectedOutcome": "valid",
+      "input": "configs/reference-registrar.local.json",
+      "expected": "expected/config.endpoint-resolution.expected.json"
+    },
+    {
+      "id": "fixture.node.identity-consistent",
+      "title": "Node DID document, mock status, config, and VC agree on identity fields",
+      "level": "mandatory",
+      "requirement": "Node identity, role, endpoint, protocol version, lifecycle, and authorized domains must be internally consistent",
+      "evaluator": "node.identity-consistency",
+      "expectedOutcome": "valid",
+      "input": "node/node-identity.consistent.json",
+      "expected": "expected/node-identity.consistent.expected.json"
+    },
+    {
+      "id": "fixture.node.rejects-role-mismatch",
+      "title": "Node identity fixture rejects inconsistent node role claims",
+      "level": "mandatory",
+      "requirement": "Node role mismatch across config, DID document, mock status, or VC must be reported",
+      "evaluator": "node.identity-consistency",
+      "expectedOutcome": "invalid",
+      "input": "node/node-identity.role-mismatch.json",
+      "expected": "expected/node-identity.role-mismatch.expected.json"
+    },
+    {
+      "id": "fixture.node.rejects-did-mismatch",
+      "title": "Node identity fixture rejects inconsistent node DID claims",
+      "level": "mandatory",
+      "requirement": "Node DID mismatch across config, DID document, mock status, or VC must be reported",
+      "evaluator": "node.identity-consistency",
+      "expectedOutcome": "invalid",
+      "input": "node/node-identity.did-mismatch.json",
+      "expected": "expected/node-identity.did-mismatch.expected.json"
+    },
+    {
+      "id": "fixture.node.rejects-endpoint-mismatch",
+      "title": "Node identity fixture rejects inconsistent service endpoint claims",
+      "level": "mandatory",
+      "requirement": "Node endpoint mismatch across config, DID document, mock status, or VC must be reported",
+      "evaluator": "node.identity-consistency",
+      "expectedOutcome": "invalid",
+      "input": "node/node-identity.endpoint-mismatch.json",
+      "expected": "expected/node-identity.endpoint-mismatch.expected.json"
+    },
+    {
+      "id": "fixture.node.rejects-domain-mismatch",
+      "title": "Node identity fixture rejects inconsistent authorized-domain claims",
+      "level": "mandatory",
+      "requirement": "Node authorizedDomains mismatch across config, DID document, mock status, or VC must be reported",
+      "evaluator": "node.identity-consistency",
+      "expectedOutcome": "invalid",
+      "input": "node/node-identity.domain-mismatch.json",
+      "expected": "expected/node-identity.domain-mismatch.expected.json"
+    },
+    {
+      "id": "fixture.node.rejects-protocol-version-mismatch",
+      "title": "Node identity fixture rejects inconsistent protocol version claims",
+      "level": "mandatory",
+      "requirement": "Node protocol version mismatch across config, DID document, mock status, or VC must be reported",
+      "evaluator": "node.identity-consistency",
+      "expectedOutcome": "invalid",
+      "input": "node/node-identity.protocol-version-mismatch.json",
+      "expected": "expected/node-identity.protocol-version-mismatch.expected.json"
+    },
+    {
+      "id": "fixture.node.rejects-lifecycle-mismatch",
+      "title": "Node identity fixture rejects inconsistent lifecycle claims",
+      "level": "mandatory",
+      "requirement": "Node lifecycle mismatch across config, DID document, mock status, or VC must be reported",
+      "evaluator": "node.identity-consistency",
+      "expectedOutcome": "invalid",
+      "input": "node/node-identity.lifecycle-mismatch.json",
+      "expected": "expected/node-identity.lifecycle-mismatch.expected.json"
+    },
+    {
+      "id": "fixture.registrar.accepts-valid-resource",
+      "title": "Registrar fixture accepts a valid resource inside its authorized domains",
+      "level": "mandatory",
+      "requirement": "Registrar validates DID document, resource metadata, credential subject, lifecycle, and authorized-domain coverage",
+      "evaluator": "registrar.resource-submission",
+      "expectedOutcome": "valid",
+      "input": "resources/registrar-resource.valid.json",
+      "expected": "expected/registrar-resource.valid.expected.json"
+    },
+    {
+      "id": "fixture.registrar.rejects-out-of-scope-domain",
+      "title": "Registrar fixture rejects a resource outside the registrar grant",
+      "level": "mandatory",
+      "requirement": "Registrar must reject resource authorizedDomains not covered by the registrar authorizedDomains",
+      "evaluator": "registrar.resource-submission",
+      "expectedOutcome": "invalid",
+      "input": "resources/registrar-resource.domain-out-of-scope.json",
+      "expected": "expected/registrar-resource.domain-out-of-scope.expected.json"
+    },
+    {
+      "id": "fixture.registrar.rejects-did-mismatch",
+      "title": "Registrar fixture rejects a DID document whose id differs from the submitted resource id",
+      "level": "mandatory",
+      "requirement": "Registrar must bind resourceId, DID document id, and credential subject consistently",
+      "evaluator": "registrar.resource-submission",
+      "expectedOutcome": "invalid",
+      "input": "resources/registrar-resource.did-mismatch.json",
+      "expected": "expected/registrar-resource.did-mismatch.expected.json"
+    },
+    {
+      "id": "fixture.registrar.rejects-credential-subject-mismatch",
+      "title": "Registrar fixture rejects a credential subject id that differs from the resource id",
+      "level": "mandatory",
+      "requirement": "Registrar must bind resourceId, DID document id, and credential subject consistently",
+      "evaluator": "registrar.resource-submission",
+      "expectedOutcome": "invalid",
+      "input": "resources/registrar-resource.credential-subject-mismatch.json",
+      "expected": "expected/registrar-resource.credential-subject-mismatch.expected.json"
+    },
+    {
+      "id": "fixture.registrar.rejects-credential-domain-mismatch",
+      "title": "Registrar fixture rejects credential subject domains that differ from DID metadata domains",
+      "level": "mandatory",
+      "requirement": "Registrar-issued resource credentials must carry authorizedDomains consistent with the resource DID metadata",
+      "evaluator": "registrar.resource-submission",
+      "expectedOutcome": "invalid",
+      "input": "resources/registrar-resource.credential-domain-mismatch.json",
+      "expected": "expected/registrar-resource.credential-domain-mismatch.expected.json"
+    },
+    {
+      "id": "fixture.registrar.rejects-package-hash-mismatch",
+      "title": "Registrar fixture rejects a DID metadata package hash that differs from the submitted package hash",
+      "level": "mandatory",
+      "requirement": "Resource DID metadata packageInfo must be bound to the submitted ResourceRegistrationSubmission package hash",
+      "evaluator": "registrar.resource-submission",
+      "expectedOutcome": "invalid",
+      "input": "resources/registrar-resource.package-hash-mismatch.json",
+      "expected": "expected/registrar-resource.package-hash-mismatch.expected.json"
+    },
+    {
+      "id": "fixture.registrar.rejects-subject-control-challenge-mismatch",
+      "title": "Registrar fixture rejects subject-control proof challenge mismatches",
+      "level": "mandatory",
+      "requirement": "Resource subjectControlProof challenge must bind subject DID, DID document hash, and resource-registration purpose",
+      "evaluator": "registrar.resource-submission",
+      "expectedOutcome": "invalid",
+      "input": "resources/registrar-resource.subject-control-challenge-mismatch.json",
+      "expected": "expected/registrar-resource.subject-control-challenge-mismatch.expected.json"
+    },
+    {
+      "id": "fixture.registrar.rejects-incomplete-metadata",
+      "title": "Registrar fixture rejects resource DID metadata missing required fields",
+      "level": "mandatory",
+      "requirement": "Resource DID metadata must include resource type and protocol bindings",
+      "evaluator": "registrar.resource-submission",
+      "expectedOutcome": "invalid",
+      "input": "resources/registrar-resource.metadata-incomplete.json",
+      "expected": "expected/registrar-resource.metadata-incomplete.expected.json"
+    },
+    {
+      "id": "fixture.registrar.rejects-inactive-lifecycle",
+      "title": "Registrar fixture rejects a resource package that is not active",
+      "level": "mandatory",
+      "requirement": "Registrar registration samples must reject inactive lifecycle states",
+      "evaluator": "registrar.resource-submission",
+      "expectedOutcome": "invalid",
+      "input": "resources/registrar-resource.lifecycle-suspended.json",
+      "expected": "expected/registrar-resource.lifecycle-suspended.expected.json"
+    },
+    {
+      "id": "fixture.registrar.rejects-tampered-proof",
+      "title": "Registrar fixture rejects inconsistent credential issuer or incomplete package proof",
+      "level": "mandatory",
+      "requirement": "Resource package and credential proof samples must be complete and tied to the expected Registrar issuer",
+      "evaluator": "registrar.credential-package",
+      "expectedOutcome": "invalid",
+      "input": "resources/registrar-resource.tampered-proof.json",
+      "expected": "expected/registrar-resource.tampered-proof.expected.json"
+    },
+    {
+      "id": "fixture.registrar.rejects-missing-credential-proof",
+      "title": "Registrar credential fixture rejects a package without credential proof",
+      "level": "mandatory",
+      "requirement": "Resource package and credential proof samples must be complete",
+      "evaluator": "registrar.credential-package",
+      "expectedOutcome": "invalid",
+      "input": "resources/registrar-resource.missing-credential-proof.json",
+      "expected": "expected/registrar-resource.missing-credential-proof.expected.json"
+    },
+    {
+      "id": "fixture.registrar.rejects-missing-package-proof",
+      "title": "Registrar credential fixture rejects a package without packageProof",
+      "level": "mandatory",
+      "requirement": "Resource package and credential proof samples must be complete",
+      "evaluator": "registrar.credential-package",
+      "expectedOutcome": "invalid",
+      "input": "resources/registrar-resource.missing-package-proof.json",
+      "expected": "expected/registrar-resource.missing-package-proof.expected.json"
+    },
+    {
+      "id": "fixture.registrar.rejects-credential-hash-mismatch",
+      "title": "Registrar credential fixture rejects VC subject hash bindings that diverge from the submitted package",
+      "level": "mandatory",
+      "requirement": "Resource registration credentials must bind DID document hash, metadata hash, package hash, package version, and hash algorithm",
+      "evaluator": "registrar.credential-package",
+      "expectedOutcome": "invalid",
+      "input": "resources/registrar-resource.credential-hash-mismatch.json",
+      "expected": "expected/registrar-resource.credential-hash-mismatch.expected.json"
+    },
+    {
+      "id": "fixture.crypto.accepts-valid-signature",
+      "title": "Crypto fixture accepts a valid Ed25519 signed artifact",
+      "level": "mandatory",
+      "requirement": "Fixed fixture packages may include public, reproducible signature samples for offline evaluation",
+      "evaluator": "crypto.signed-artifact",
+      "expectedOutcome": "valid",
+      "input": "crypto/resource-registration-signature.valid.json",
+      "expected": "expected/resource-registration-signature.valid.expected.json"
+    },
+    {
+      "id": "fixture.crypto.rejects-tampered-payload",
+      "title": "Crypto fixture rejects a tampered Ed25519 signed artifact",
+      "level": "mandatory",
+      "requirement": "Tampered payloads must fail signature verification even when the public key and signature structure are present",
+      "evaluator": "crypto.signed-artifact",
+      "expectedOutcome": "invalid",
+      "input": "crypto/resource-registration-signature.invalid-tampered-payload.json",
+      "expected": "expected/resource-registration-signature.invalid-tampered-payload.expected.json"
+    },
+    {
+      "id": "fixture.governance.accepts-active-registrar-authorization",
+      "title": "Governance snapshot accepts an active Registrar authorization state",
+      "level": "mandatory",
+      "requirement": "Fixed chain snapshots may record active node authorization states for offline evaluation",
+      "evaluator": "governance.authorization-snapshot",
+      "expectedOutcome": "valid",
+      "input": "governance/registrar-authorization.active.snapshot.json",
+      "expected": "expected/registrar-authorization.active.snapshot.expected.json"
+    },
+    {
+      "id": "fixture.governance.rejects-revoked-discovery-authorization",
+      "title": "Governance snapshot rejects a revoked Discovery authorization state",
+      "level": "mandatory",
+      "requirement": "Revoked governance snapshots must fail offline authorization-state validation",
+      "evaluator": "governance.authorization-snapshot",
+      "expectedOutcome": "invalid",
+      "input": "governance/discovery-authorization.revoked.snapshot.json",
+      "expected": "expected/discovery-authorization.revoked.snapshot.expected.json"
+    },
+    {
+      "id": "fixture.provenance.records-public-source",
+      "title": "Provenance record captures public-only generation metadata",
+      "level": "mandatory",
+      "requirement": "Derived fixture provenance must record source commit, source mode, generation time, redaction policy, and public-only output policy",
+      "evaluator": "provenance.public-source-record",
+      "expectedOutcome": "valid",
+      "input": "provenance/derived-fixture-source.json",
+      "expected": "expected/provenance.public-source-record.expected.json"
+    },
+    {
+      "id": "fixture.domains.parent-covers-child",
+      "title": "Authorized-domain parent grant covers a child domain",
+      "level": "mandatory",
+      "requirement": "First-level authorized domains cover their second-level descendants",
+      "evaluator": "domain.rule",
+      "expectedOutcome": "valid",
+      "input": "domains/domain-rule.parent-covers-child.json",
+      "expected": "expected/domain-rule.parent-covers-child.expected.json"
+    },
+    {
+      "id": "fixture.domains.child-does-not-cover-sibling",
+      "title": "Authorized-domain child grant does not cover sibling domains",
+      "level": "mandatory",
+      "requirement": "Second-level authorized domains must not cover parent or sibling domains",
+      "evaluator": "domain.rule",
+      "expectedOutcome": "invalid",
+      "input": "domains/domain-rule.child-does-not-cover-sibling.json",
+      "expected": "expected/domain-rule.child-does-not-cover-sibling.expected.json"
+    },
+    {
+      "id": "fixture.domains.rejects-noncanonical",
+      "title": "Authorized-domain validation rejects noncanonical domain declarations",
+      "level": "mandatory",
+      "requirement": "Unknown, uppercase, duplicate, or wildcard-mixed authorized domains must be rejected deterministically",
+      "evaluator": "domain.rule",
+      "expectedOutcome": "invalid",
+      "input": "domains/domain-rule.rejects-noncanonical.json",
+      "expected": "expected/domain-rule.rejects-noncanonical.expected.json"
+    },
+    {
+      "id": "fixture.domains.rejects-unknown-domain",
+      "title": "Authorized-domain validation rejects an unknown domain id",
+      "level": "mandatory",
+      "requirement": "Unknown authorized domains must be rejected deterministically",
+      "evaluator": "domain.rule",
+      "expectedOutcome": "invalid",
+      "input": "domains/domain-rule.rejects-unknown-domain.json",
+      "expected": "expected/domain-rule.rejects-unknown-domain.expected.json"
+    },
+    {
+      "id": "fixture.domains.rejects-uppercase-domain",
+      "title": "Authorized-domain validation rejects uppercase domain ids",
+      "level": "mandatory",
+      "requirement": "Authorized domains must use canonical lowercase ids",
+      "evaluator": "domain.rule",
+      "expectedOutcome": "invalid",
+      "input": "domains/domain-rule.rejects-uppercase-domain.json",
+      "expected": "expected/domain-rule.rejects-uppercase-domain.expected.json"
+    },
+    {
+      "id": "fixture.domains.rejects-duplicate-domain",
+      "title": "Authorized-domain validation rejects duplicate domain ids",
+      "level": "mandatory",
+      "requirement": "Authorized domains must be deduplicated before use",
+      "evaluator": "domain.rule",
+      "expectedOutcome": "invalid",
+      "input": "domains/domain-rule.rejects-duplicate-domain.json",
+      "expected": "expected/domain-rule.rejects-duplicate-domain.expected.json"
+    },
+    {
+      "id": "fixture.domains.rejects-wildcard-mixed",
+      "title": "Authorized-domain validation rejects wildcard mixed with concrete domains",
+      "level": "mandatory",
+      "requirement": "Wildcard authorized domain must not be mixed with concrete domain ids",
+      "evaluator": "domain.rule",
+      "expectedOutcome": "invalid",
+      "input": "domains/domain-rule.rejects-wildcard-mixed.json",
+      "expected": "expected/domain-rule.rejects-wildcard-mixed.expected.json"
+    },
+    {
+      "id": "fixture.domains.child-does-not-cover-parent",
+      "title": "Authorized-domain child grant does not cover its parent domain",
+      "level": "mandatory",
+      "requirement": "Second-level authorized domains must not cover their parent domain",
+      "evaluator": "domain.rule",
+      "expectedOutcome": "invalid",
+      "input": "domains/domain-rule.child-does-not-cover-parent.json",
+      "expected": "expected/domain-rule.child-does-not-cover-parent.expected.json"
+    },
+    {
+      "id": "fixture.domains.rejects-empty-grant",
+      "title": "Authorized-domain coverage rejects an empty holder grant",
+      "level": "mandatory",
+      "requirement": "An empty authorized-domain grant must not cover requested domains",
+      "evaluator": "domain.rule",
+      "expectedOutcome": "invalid",
+      "input": "domains/domain-rule.empty-grant.json",
+      "expected": "expected/domain-rule.empty-grant.expected.json"
+    },
+    {
+      "id": "fixture.discovery.filters-by-domain-and-lifecycle",
+      "title": "Discovery fixture exposes only domain-covered active resources",
+      "level": "mandatory",
+      "requirement": "Discovery must not expose resources outside its authorized domains or inactive lifecycle states",
+      "evaluator": "discovery.query-visibility",
+      "expectedOutcome": "valid",
+      "input": "discovery/discovery-query.visibility.json",
+      "expected": "expected/discovery-query.visibility.expected.json"
+    },
+    {
+      "id": "fixture.discovery.rejects-out-of-scope-query",
+      "title": "Discovery fixture rejects query domains outside the Discovery node grant",
+      "level": "mandatory",
+      "requirement": "Discovery query authorizedDomains must be covered by the Discovery node authorizedDomains",
+      "evaluator": "discovery.query-visibility",
+      "expectedOutcome": "invalid",
+      "input": "discovery/discovery-query.domain-out-of-scope.json",
+      "expected": "expected/discovery-query.domain-out-of-scope.expected.json"
+    },
+    {
+      "id": "fixture.discovery.empty-results",
+      "title": "Discovery fixture returns a stable empty result set when nothing matches",
+      "level": "mandatory",
+      "requirement": "No-match Discovery queries must return stable empty results without false positives",
+      "evaluator": "discovery.query-visibility",
+      "expectedOutcome": "valid",
+      "input": "discovery/discovery-query.empty-results.json",
+      "expected": "expected/discovery-query.empty-results.expected.json"
+    },
+    {
+      "id": "fixture.discovery.capability-any-match",
+      "title": "Discovery fixture accepts resources when any requested capability tag matches",
+      "level": "mandatory",
+      "requirement": "Discovery capability-tag filtering follows current OAN keyword Discovery semantics: any requested tag may match",
+      "evaluator": "discovery.query-visibility",
+      "expectedOutcome": "valid",
+      "input": "discovery/discovery-query.capability-any-match.json",
+      "expected": "expected/discovery-query.capability-any-match.expected.json"
+    },
+    {
+      "id": "fixture.discovery.rejects-invalid-filter",
+      "title": "Discovery fixture rejects invalid authorization-domain filters",
+      "level": "mandatory",
+      "requirement": "Invalid Discovery filters must return controlled errors without exposing internal exceptions",
+      "evaluator": "discovery.query-visibility",
+      "expectedOutcome": "invalid",
+      "input": "discovery/discovery-query.invalid-filter.json",
+      "expected": "expected/discovery-query.invalid-filter.expected.json"
+    },
+    {
+      "id": "fixture.discovery.rejects-invalid-capability-tag",
+      "title": "Discovery fixture rejects unsupported capability tag filters",
+      "level": "mandatory",
+      "requirement": "Invalid Discovery capability tag filters must return controlled errors",
+      "evaluator": "discovery.query-visibility",
+      "expectedOutcome": "invalid",
+      "input": "discovery/discovery-query.invalid-capability-tag.json",
+      "expected": "expected/discovery-query.invalid-capability-tag.expected.json"
+    },
+    {
+      "id": "fixture.discovery.rejects-invalid-resource-type",
+      "title": "Discovery fixture rejects unsupported resource type filters",
+      "level": "mandatory",
+      "requirement": "Invalid Discovery resource type filters must return controlled errors",
+      "evaluator": "discovery.query-visibility",
+      "expectedOutcome": "invalid",
+      "input": "discovery/discovery-query.invalid-resource-type.json",
+      "expected": "expected/discovery-query.invalid-resource-type.expected.json"
+    },
+    {
+      "id": "fixture.discovery.rejects-invalid-protocol",
+      "title": "Discovery fixture rejects unsupported protocol filters",
+      "level": "mandatory",
+      "requirement": "Invalid Discovery protocol filters must return controlled errors",
+      "evaluator": "discovery.query-visibility",
+      "expectedOutcome": "invalid",
+      "input": "discovery/discovery-query.invalid-protocol.json",
+      "expected": "expected/discovery-query.invalid-protocol.expected.json"
+    },
+    {
+      "id": "fixture.discovery.rejects-negative-limit",
+      "title": "Discovery fixture rejects negative limit",
+      "level": "mandatory",
+      "requirement": "Invalid Discovery limit filters must return controlled errors",
+      "evaluator": "discovery.query-visibility",
+      "expectedOutcome": "invalid",
+      "input": "discovery/discovery-query.negative-limit.json",
+      "expected": "expected/discovery-query.negative-limit.expected.json"
+    },
+    {
+      "id": "fixture.discovery.rejects-oversized-limit",
+      "title": "Discovery fixture rejects oversized limit",
+      "level": "mandatory",
+      "requirement": "Invalid Discovery limit filters must return controlled errors",
+      "evaluator": "discovery.query-visibility",
+      "expectedOutcome": "invalid",
+      "input": "discovery/discovery-query.oversized-limit.json",
+      "expected": "expected/discovery-query.oversized-limit.expected.json"
+    },
+    {
+      "id": "fixture.discovery.rejects-too-short-query",
+      "title": "Discovery fixture rejects query text that is too short",
+      "level": "mandatory",
+      "requirement": "Discovery query text must be long enough to support deterministic evaluation",
+      "evaluator": "discovery.query-visibility",
+      "expectedOutcome": "invalid",
+      "input": "discovery/discovery-query.too-short.json",
+      "expected": "expected/discovery-query.too-short.expected.json"
+    },
+    {
+      "id": "fixture.lifecycle.active",
+      "title": "Lifecycle fixture recognizes active state",
+      "level": "mandatory",
+      "requirement": "Active authorization state must be reported as valid",
+      "evaluator": "lifecycle.state",
+      "expectedOutcome": "valid",
+      "input": "lifecycle/lifecycle.active.json",
+      "expected": "expected/lifecycle.active.expected.json"
+    },
+    {
+      "id": "fixture.lifecycle.suspended",
+      "title": "Lifecycle fixture recognizes suspended state",
+      "level": "mandatory",
+      "requirement": "Suspended authorization state must be reported as inactive",
+      "evaluator": "lifecycle.state",
+      "expectedOutcome": "invalid",
+      "input": "lifecycle/lifecycle.suspended.json",
+      "expected": "expected/lifecycle.suspended.expected.json"
+    },
+    {
+      "id": "fixture.lifecycle.revoked",
+      "title": "Lifecycle fixture recognizes revoked state",
+      "level": "mandatory",
+      "requirement": "Revoked authorization state must be reported as inactive",
+      "evaluator": "lifecycle.state",
+      "expectedOutcome": "invalid",
+      "input": "lifecycle/lifecycle.revoked.json",
+      "expected": "expected/lifecycle.revoked.expected.json"
+    },
+    {
+      "id": "fixture.lifecycle.rejects-uppercase-active",
+      "title": "Lifecycle fixture rejects uppercase ACTIVE as noncanonical",
+      "level": "mandatory",
+      "requirement": "Lifecycle state values must be canonical lowercase strings",
+      "evaluator": "lifecycle.state",
+      "expectedOutcome": "invalid",
+      "input": "lifecycle/lifecycle.uppercase-active.json",
+      "expected": "expected/lifecycle.uppercase-active.expected.json"
+    },
+    {
+      "id": "fixture.lifecycle.rejects-unknown-state",
+      "title": "Lifecycle fixture rejects unknown lifecycle states",
+      "level": "mandatory",
+      "requirement": "Unknown lifecycle states must be rejected deterministically",
+      "evaluator": "lifecycle.state",
+      "expectedOutcome": "invalid",
+      "input": "lifecycle/lifecycle.unknown.json",
+      "expected": "expected/lifecycle.unknown.expected.json"
+    },
+    {
+      "id": "fixture.discovery.rejects-malformed-json",
+      "title": "Discovery request fixture rejects malformed JSON",
+      "level": "mandatory",
+      "requirement": "Malformed JSON must return a controlled error without stack exposure",
+      "evaluator": "discovery.malformed-request",
+      "expectedOutcome": "invalid",
+      "input": "requests/discovery-request.malformed-json.json",
+      "expected": "expected/discovery-request.malformed-json.expected.json"
+    },
+    {
+      "id": "fixture.discovery.rejects-oversized-body",
+      "title": "Discovery request fixture rejects oversized request bodies",
+      "level": "mandatory",
+      "requirement": "Oversized request bodies must return a controlled error",
+      "evaluator": "discovery.malformed-request",
+      "expectedOutcome": "invalid",
+      "input": "requests/discovery-request.too-large.json",
+      "expected": "expected/discovery-request.too-large.expected.json"
+    },
+    {
+      "id": "fixture.discovery.rejects-invalid-method",
+      "title": "Discovery request fixture rejects unsupported HTTP methods",
+      "level": "mandatory",
+      "requirement": "Unsupported HTTP methods must return a controlled error",
+      "evaluator": "discovery.malformed-request",
+      "expectedOutcome": "invalid",
+      "input": "requests/discovery-request.invalid-method.json",
+      "expected": "expected/discovery-request.invalid-method.expected.json"
+    },
+    {
+      "id": "fixture.discovery.rejects-missing-required-field",
+      "title": "Discovery request fixture rejects missing required query fields",
+      "level": "mandatory",
+      "requirement": "Missing required fields must return a controlled error",
+      "evaluator": "discovery.malformed-request",
+      "expectedOutcome": "invalid",
+      "input": "requests/discovery-request.missing-required-field.json",
+      "expected": "expected/discovery-request.missing-required-field.expected.json"
+    },
+    {
+      "id": "fixture.discovery.rejects-empty-body",
+      "title": "Discovery request fixture rejects an empty request body",
+      "level": "mandatory",
+      "requirement": "Empty request bodies must return a controlled error",
+      "evaluator": "discovery.malformed-request",
+      "expectedOutcome": "invalid",
+      "input": "requests/discovery-request.empty-body.json",
+      "expected": "expected/discovery-request.empty-body.expected.json"
+    },
+    {
+      "id": "fixture.discovery.rejects-wrong-query-type",
+      "title": "Discovery request fixture rejects a non-string query field",
+      "level": "mandatory",
+      "requirement": "Wrongly typed required fields must return a controlled error",
+      "evaluator": "discovery.malformed-request",
+      "expectedOutcome": "invalid",
+      "input": "requests/discovery-request.wrong-query-type.json",
+      "expected": "expected/discovery-request.wrong-query-type.expected.json"
+    },
+    {
+      "id": "fixture.discovery.rejects-wrong-content-type",
+      "title": "Discovery request fixture rejects unsupported content type",
+      "level": "mandatory",
+      "requirement": "Unsupported content types must return a controlled error",
+      "evaluator": "discovery.malformed-request",
+      "expectedOutcome": "invalid",
+      "input": "requests/discovery-request.wrong-content-type.json",
+      "expected": "expected/discovery-request.wrong-content-type.expected.json"
+    },
+    {
+      "id": "fixture.report.redacts-sensitive-evidence",
+      "title": "Report fixture redacts sensitive evidence fields",
+      "level": "mandatory",
+      "requirement": "Reports must not expose tokens, cookies, passwords, private keys, or API keys",
+      "evaluator": "report.sensitive-redaction",
+      "expectedOutcome": "valid",
+      "input": "security/sensitive-evidence.json",
+      "expected": "expected/report.sensitive-redaction.expected.json"
+    }
+  ]
+}

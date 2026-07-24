@@ -9,8 +9,10 @@ import type { CaseResult, TestCase } from "./model.js";
 export async function runCases(config: NodeAdmissionConfig, cases: TestCase[]): Promise<CaseResult[]> {
   const results: CaseResult[] = [];
   for (const testCase of cases) {
+    const started = performance.now();
     try {
-      results.push(await testCase.run({ config }));
+      const result = await testCase.run({ config });
+      results.push({ ...result, durationMs: Math.round(performance.now() - started) });
     } catch (error) {
       results.push({
         id: testCase.id,
@@ -19,6 +21,7 @@ export async function runCases(config: NodeAdmissionConfig, cases: TestCase[]): 
         passed: false,
         verdict: "FAIL",
         message: error instanceof Error ? error.message : String(error),
+        durationMs: Math.round(performance.now() - started),
       });
     }
   }

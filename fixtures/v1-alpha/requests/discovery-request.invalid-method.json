@@ -1,0 +1,7 @@
+{
+  "method": "GET",
+  "body": {
+    "query": "method fixture"
+  },
+  "expectedReasonCode": "METHOD_NOT_ALLOWED"
+}

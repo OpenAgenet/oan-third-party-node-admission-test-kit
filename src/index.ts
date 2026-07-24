@@ -10,6 +10,8 @@ export { AuthorizedDomainSet, MAX_CONCRETE_AUTHORIZED_DOMAINS } from "./domain/a
 export { loadBundledTaxonomy, flattenDomains } from "./domain/taxonomy.js";
 export { selfCheckCases, selectSelfCheckCases } from "./cases/selfCheck.js";
 export { runCases } from "./cases/runner.js";
+export { loadFixturePackage, readFixtureJson } from "./fixtures/loadFixturePackage.js";
+export { fixtureEvaluationCases } from "./fixtures/evaluateFixturePackage.js";
 export { generateReport } from "./report/generate.js";
 export { renderMarkdownReport } from "./report/markdown.js";
 

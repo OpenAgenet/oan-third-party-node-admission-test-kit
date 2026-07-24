@@ -1,0 +1,5 @@
+{
+  "lifecycleState": "ACTIVE",
+  "expectedValidity": "valid",
+  "expectedReasonCode": "LIFECYCLE_STATE_NONCANONICAL"
+}

@@ -1,0 +1,127 @@
+{
+  "resourceId": "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny",
+  "expectedReasonCode": "LIFECYCLE_INACTIVE",
+  "registrar": {
+    "nodeId": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+    "expectedAuthorizedDomains": [
+      "technology"
+    ]
+  },
+  "didDocument": {
+    "id": "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny",
+    "oanMetadata": {
+      "subjectType": "skill",
+      "resourceType": "skill",
+      "resourceDescription": {
+        "name": "Suspended Resource Fixture",
+        "capabilityTags": [
+          "software_testing"
+        ],
+        "description": "Rejected because a new registration package cannot be accepted as active when metadata says suspended."
+      },
+      "authorizedDomains": [
+        "technology.software_engineering"
+      ],
+      "protocolBindings": [
+        {
+          "protocol": "https",
+          "endpoint": "https://fixture.openagenet.example/packages/suspended-resource",
+          "id": "#protocol-1",
+          "serviceRef": "#service-1"
+        }
+      ],
+      "lifecycleState": "suspended",
+      "packageInfo": {
+        "packageHash": "sha256:ba3a67ea3be7a2678f899ee8fe844ff23aea911fa58c1fc4b87a7f5a580d397b",
+        "metadataHash": "sha256:3689fca4e90a0de2be450d84d188e2798f9edd44b4c733c6e8f7ed9e3eb12ded",
+        "hashAlgorithm": "sha256"
+      }
+    },
+    "@context": [
+      "https://www.w3.org/ns/did/v1"
+    ],
+    "verificationMethod": [
+      {
+        "id": "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny#key-1",
+        "type": "Ed25519VerificationKey2020",
+        "controller": "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny",
+        "cryptoSuite": "ed25519-sha256",
+        "publicKeyMultibase": "zFixturePublicKeyMaterialForOfflineEvaluationOnly"
+      }
+    ],
+    "authentication": [
+      "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny#key-1"
+    ],
+    "assertionMethod": [
+      "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny#key-1"
+    ]
+  },
+  "credential": {
+    "issuer": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+    "credentialSubject": {
+      "id": "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny",
+      "authorizedDomains": [
+        "technology.software_engineering"
+      ],
+      "resourceDid": "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny",
+      "resourceType": "skill",
+      "didDocumentHash": "sha256:b4bf45a4184a12ee9ba2cbf22b1a0846a59ec820d5a4793523f25f47581b50e6",
+      "metadataHash": "sha256:3689fca4e90a0de2be450d84d188e2798f9edd44b4c733c6e8f7ed9e3eb12ded",
+      "packageHash": "sha256:ba3a67ea3be7a2678f899ee8fe844ff23aea911fa58c1fc4b87a7f5a580d397b",
+      "packageVersion": "1.0.0",
+      "hashAlgorithm": "sha256",
+      "lifecycleState": "suspended"
+    },
+    "proof": {
+      "type": "DataIntegrityProof",
+      "proofValue": "fixture-proof-value"
+    }
+  },
+  "packageProof": {
+    "proofValue": "fixture-package-proof"
+  },
+  "resourceType": "skill",
+  "packageVersion": "1.0.0",
+  "hashAlgorithm": "sha256",
+  "didDocumentHash": "sha256:b4bf45a4184a12ee9ba2cbf22b1a0846a59ec820d5a4793523f25f47581b50e6",
+  "metadataHash": "sha256:3689fca4e90a0de2be450d84d188e2798f9edd44b4c733c6e8f7ed9e3eb12ded",
+  "packageHash": "sha256:ba3a67ea3be7a2678f899ee8fe844ff23aea911fa58c1fc4b87a7f5a580d397b",
+  "metadata": {
+    "resourceDid": "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny",
+    "resourceType": "skill",
+    "subjectType": "skill",
+    "name": "Suspended Resource Fixture",
+    "description": "Rejected because a new registration package cannot be accepted as active when metadata says suspended.",
+    "capabilityTags": [
+      "software_testing"
+    ],
+    "authorizedDomains": [
+      "technology.software_engineering"
+    ],
+    "protocolBindings": [
+      {
+        "protocol": "https",
+        "endpoint": "https://fixture.openagenet.example/packages/suspended-resource",
+        "id": "#protocol-1",
+        "serviceRef": "#service-1"
+      }
+    ],
+    "lifecycleState": "suspended",
+    "packageVersion": "1.0.0",
+    "packageHash": "sha256:ba3a67ea3be7a2678f899ee8fe844ff23aea911fa58c1fc4b87a7f5a580d397b",
+    "metadataHash": "sha256:3689fca4e90a0de2be450d84d188e2798f9edd44b4c733c6e8f7ed9e3eb12ded",
+    "hashAlgorithm": "sha256"
+  },
+  "subjectControlProof": {
+    "challenge": {
+      "subjectDid": "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny",
+      "didDocumentHash": "sha256:b4bf45a4184a12ee9ba2cbf22b1a0846a59ec820d5a4793523f25f47581b50e6",
+      "purpose": "resource-registration"
+    },
+    "proof": {
+      "type": "DataIntegrityProof",
+      "proofPurpose": "authentication",
+      "proofValue": "fixture-subject-control-proof"
+    }
+  }
+}

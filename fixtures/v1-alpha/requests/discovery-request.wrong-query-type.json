@@ -1,0 +1,9 @@
+{
+  "method": "POST",
+  "body": {
+    "query": {
+      "text": "Find code review resources"
+    }
+  },
+  "expectedReasonCode": "REQUIRED_FIELD_INVALID"
+}

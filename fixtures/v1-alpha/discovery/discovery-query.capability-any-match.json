@@ -1,0 +1,94 @@
+{
+  "query": {
+    "resourceType": "skill",
+    "protocol": "https",
+    "authorizedDomains": [
+      "technology.software_engineering"
+    ],
+    "capabilityTags": [
+      "software_testing",
+      "database_query"
+    ],
+    "limit": 10,
+    "query": "code review"
+  },
+  "discovery": {
+    "nodeId": "did:oan:INDS:8LcR3Vn5YpQw2Tx7Mb9Zd4Fa6GhKsEuJ",
+    "expectedAuthorizedDomains": [
+      "technology"
+    ]
+  },
+  "allowedResourceTypes": [
+    "agent_service",
+    "skill",
+    "mcp_server",
+    "tool_api"
+  ],
+  "allowedProtocols": [
+    "https",
+    "mcp"
+  ],
+  "allowedCapabilityTags": [
+    "code_generation",
+    "software_testing",
+    "database_query"
+  ],
+  "resources": [
+    {
+      "resourceId": "did:oan:SKLG:5HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+      "didDocument": {
+        "id": "did:oan:SKLG:5HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+        "oanMetadata": {
+          "subjectType": "skill",
+          "resourceType": "skill",
+          "resourceDescription": {
+            "name": "Code Review Automation Skill",
+            "description": "A software engineering skill for code review and test automation.",
+            "capabilityTags": [
+              "code_generation",
+              "software_testing"
+            ]
+          },
+          "capabilityTags": [
+            "code_generation",
+            "software_testing"
+          ],
+          "authorizedDomains": [
+            "technology.software_engineering"
+          ],
+          "protocolBindings": [
+            {
+              "protocol": "https",
+              "endpoint": "https://fixture.openagenet.example/packages/code-review-skill",
+              "id": "#protocol-1",
+              "serviceRef": "#service-1"
+            }
+          ],
+          "lifecycleState": "active"
+        },
+        "@context": [
+          "https://www.w3.org/ns/did/v1"
+        ],
+        "verificationMethod": [
+          {
+            "id": "did:oan:SKLG:5HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-1",
+            "type": "Ed25519VerificationKey2020",
+            "controller": "did:oan:SKLG:5HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+            "cryptoSuite": "ed25519-sha256",
+            "publicKeyMultibase": "zFixturePublicKeyMaterialForOfflineEvaluationOnly"
+          }
+        ],
+        "authentication": [
+          "did:oan:SKLG:5HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-1"
+        ],
+        "assertionMethod": [
+          "did:oan:SKLG:5HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-1"
+        ]
+      }
+    }
+  ],
+  "expectedVisibleResourceIds": [
+    "did:oan:SKLG:5HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu"
+  ],
+  "expectedHiddenResourceIds": []
+}

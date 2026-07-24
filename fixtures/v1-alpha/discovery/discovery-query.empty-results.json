@@ -1,0 +1,23 @@
+{
+  "query": {
+    "resourceType": "mcp_server",
+    "protocol": "mcp",
+    "authorizedDomains": [
+      "legal.contract_law"
+    ],
+    "capabilityTags": [
+      "contract_review"
+    ],
+    "limit": 10,
+    "query": "Find legal contract review resources with an MCP endpoint."
+  },
+  "discovery": {
+    "nodeId": "did:oan:INDS:8LcR3Vn5YpQw2Tx7Mb9Zd4Fa6GhKsEuJ",
+    "expectedAuthorizedDomains": [
+      "legal"
+    ]
+  },
+  "resources": [],
+  "expectedVisibleResourceIds": [],
+  "expectedHiddenResourceIds": []
+}

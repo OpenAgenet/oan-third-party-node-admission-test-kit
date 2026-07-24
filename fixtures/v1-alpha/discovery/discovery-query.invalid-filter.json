@@ -1,0 +1,22 @@
+{
+  "query": {
+    "resourceType": "skill",
+    "protocol": "https",
+    "authorizedDomains": [
+      "Technology.Software_Engineering"
+    ],
+    "capabilityTags": [
+      "software_testing"
+    ],
+    "limit": 10,
+    "query": "Find resources in a non canonical authorization domain."
+  },
+  "discovery": {
+    "nodeId": "did:oan:INDS:8LcR3Vn5YpQw2Tx7Mb9Zd4Fa6GhKsEuJ",
+    "expectedAuthorizedDomains": [
+      "technology"
+    ]
+  },
+  "resources": [],
+  "expectedReasonCode": "AUTHORIZED_DOMAINS_INVALID"
+}

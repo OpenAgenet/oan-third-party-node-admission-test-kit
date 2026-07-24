@@ -1,0 +1,20 @@
+{
+  "profile": "self-check",
+  "subjectName": "V1-alpha fixed registrar fixture",
+  "protocolVersion": "oan-resource-2026",
+  "resourceNamespace": "fixture",
+  "node": {
+    "id": "fixture-registrar",
+    "did": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+    "role": "registrar",
+    "baseUrl": "https://registrar.fixture.openagenet.example",
+    "expectedAuthorizedDomains": [
+      "*"
+    ],
+    "expectedLifecycleState": "active"
+  },
+  "execution": {
+    "allowNetwork": false,
+    "timeoutMs": 10000
+  }
+}

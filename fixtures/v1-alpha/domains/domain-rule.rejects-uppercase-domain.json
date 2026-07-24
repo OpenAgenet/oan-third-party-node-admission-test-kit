@@ -1,0 +1,9 @@
+{
+  "holderDomains": [
+    "technology"
+  ],
+  "requestedDomains": [
+    "TECHNOLOGY.SOFTWARE_ENGINEERING"
+  ],
+  "expectedReasonCode": "AUTHORIZED_DOMAINS_INVALID"
+}

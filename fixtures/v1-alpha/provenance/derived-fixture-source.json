@@ -1,0 +1,20 @@
+{
+  "fixturePackage": "oan-admission-fixtures-v1-alpha",
+  "generatedAt": "2026-07-24T02:39:36.712Z",
+  "generator": "scripts/generate-derived-fixtures.ts",
+  "sourceCommit": "fb64984e5c03d1e1a99a9d46aa3d916d5beddc42",
+  "source": "fixture-keypair-generated",
+  "secretFileUsed": false,
+  "secretFilePathStored": false,
+  "privateKeyStored": false,
+  "publicArtifactsOnly": true,
+  "redactionPolicy": [
+    "Do not write private keys, governance private keys, server credentials, API tokens, or database URLs to fixtures.",
+    "Only payloads, public keys, signatures, expected results, and public chain-query snapshots may be committed.",
+    "Run the built-in secret scanner before accepting generated outputs."
+  ],
+  "generatedFiles": [
+    "crypto/resource-registration-signature.valid.json",
+    "crypto/resource-registration-signature.invalid-tampered-payload.json"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "expectedReasonCode": "QUERY_DOMAIN_OUT_OF_SCOPE",
+  "query": {
+    "resourceType": "skill",
+    "protocol": "https",
+    "authorizedDomains": [
+      "sports_and_fitness.sports_analytics"
+    ],
+    "capabilityTags": [
+      "sports_analytics"
+    ],
+    "limit": 10,
+    "query": "Find sports analytics resources for athlete performance analysis."
+  },
+  "discovery": {
+    "nodeId": "did:oan:INDS:3LmN8Pq5Rs7Tu9Vw3Xy4Za6Bc8DeFjGh",
+    "expectedAuthorizedDomains": [
+      "technology",
+      "trust_and_safety"
+    ]
+  },
+  "resources": []
+}

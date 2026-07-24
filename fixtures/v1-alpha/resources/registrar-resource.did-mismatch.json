@@ -1,0 +1,119 @@
+{
+  "resourceId": "did:oan:SKLG:r3ERcozBNZkw8KWht5GTeq2DQbnyAMYj",
+  "expectedReasonCode": "DID_DOCUMENT_ID_MISMATCH",
+  "registrar": {
+    "nodeId": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+    "expectedAuthorizedDomains": [
+      "*"
+    ]
+  },
+  "didDocument": {
+    "id": "did:oan:SKLG:yAMYjv7JVgs4FSdp1CPamx9LXiu6HUfr",
+    "oanMetadata": {
+      "subjectType": "mcp_server",
+      "resourceType": "mcp_server",
+      "resourceDescription": {
+        "name": "Mismatched DID Fixture",
+        "capabilityTags": [
+          "tool_invocation"
+        ],
+        "description": "This fixture must be rejected because the DID document id differs from resourceId."
+      },
+      "authorizedDomains": [
+        "technology.software_engineering"
+      ],
+      "protocolBindings": [
+        {
+          "protocol": "mcp",
+          "endpoint": "https://fixture.openagenet.example/mcp",
+          "id": "#protocol-1",
+          "serviceRef": "#service-1"
+        }
+      ],
+      "lifecycleState": "active",
+      "packageInfo": {
+        "packageHash": "sha256:954b9f6b4f4493cfdb3d23a4eb5f59d10aae460039e106df92095903a36c47e4",
+        "metadataHash": "sha256:61c929041a5497337a88e4670314ccd93481f9ce359a691a69939ab6fdefef7c",
+        "hashAlgorithm": "sha256"
+      }
+    },
+    "@context": [
+      "https://www.w3.org/ns/did/v1"
+    ],
+    "verificationMethod": [
+      {
+        "id": "did:oan:SKLG:yAMYjv7JVgs4FSdp1CPamx9LXiu6HUfr#key-1",
+        "type": "Ed25519VerificationKey2020",
+        "controller": "did:oan:SKLG:yAMYjv7JVgs4FSdp1CPamx9LXiu6HUfr",
+        "cryptoSuite": "ed25519-sha256",
+        "publicKeyMultibase": "zFixturePublicKeyMaterialForOfflineEvaluationOnly"
+      }
+    ],
+    "authentication": [
+      "did:oan:SKLG:yAMYjv7JVgs4FSdp1CPamx9LXiu6HUfr#key-1"
+    ],
+    "assertionMethod": [
+      "did:oan:SKLG:yAMYjv7JVgs4FSdp1CPamx9LXiu6HUfr#key-1"
+    ]
+  },
+  "credential": {
+    "credentialSubject": {
+      "id": "did:oan:SKLG:r3ERcozBNZkw8KWht5GTeq2DQbnyAMYj",
+      "authorizedDomains": [
+        "technology.software_engineering"
+      ],
+      "resourceDid": "did:oan:SKLG:r3ERcozBNZkw8KWht5GTeq2DQbnyAMYj",
+      "resourceType": "mcp_server",
+      "didDocumentHash": "sha256:f629968a8612c5310559daf232b422d479baca1687af71f66c1b2832fe447a05",
+      "metadataHash": "sha256:61c929041a5497337a88e4670314ccd93481f9ce359a691a69939ab6fdefef7c",
+      "packageHash": "sha256:954b9f6b4f4493cfdb3d23a4eb5f59d10aae460039e106df92095903a36c47e4",
+      "packageVersion": "1.0.0",
+      "hashAlgorithm": "sha256",
+      "lifecycleState": "active"
+    }
+  },
+  "resourceType": "mcp_server",
+  "packageVersion": "1.0.0",
+  "hashAlgorithm": "sha256",
+  "didDocumentHash": "sha256:f629968a8612c5310559daf232b422d479baca1687af71f66c1b2832fe447a05",
+  "metadataHash": "sha256:61c929041a5497337a88e4670314ccd93481f9ce359a691a69939ab6fdefef7c",
+  "packageHash": "sha256:954b9f6b4f4493cfdb3d23a4eb5f59d10aae460039e106df92095903a36c47e4",
+  "metadata": {
+    "resourceDid": "did:oan:SKLG:r3ERcozBNZkw8KWht5GTeq2DQbnyAMYj",
+    "resourceType": "mcp_server",
+    "subjectType": "mcp_server",
+    "name": "Mismatched DID Fixture",
+    "description": "This fixture must be rejected because the DID document id differs from resourceId.",
+    "capabilityTags": [
+      "tool_invocation"
+    ],
+    "authorizedDomains": [
+      "technology.software_engineering"
+    ],
+    "protocolBindings": [
+      {
+        "protocol": "mcp",
+        "endpoint": "https://fixture.openagenet.example/mcp",
+        "id": "#protocol-1",
+        "serviceRef": "#service-1"
+      }
+    ],
+    "lifecycleState": "active",
+    "packageVersion": "1.0.0",
+    "packageHash": "sha256:954b9f6b4f4493cfdb3d23a4eb5f59d10aae460039e106df92095903a36c47e4",
+    "metadataHash": "sha256:61c929041a5497337a88e4670314ccd93481f9ce359a691a69939ab6fdefef7c",
+    "hashAlgorithm": "sha256"
+  },
+  "subjectControlProof": {
+    "challenge": {
+      "subjectDid": "did:oan:SKLG:r3ERcozBNZkw8KWht5GTeq2DQbnyAMYj",
+      "didDocumentHash": "sha256:f629968a8612c5310559daf232b422d479baca1687af71f66c1b2832fe447a05",
+      "purpose": "resource-registration"
+    },
+    "proof": {
+      "type": "DataIntegrityProof",
+      "proofPurpose": "authentication",
+      "proofValue": "fixture-subject-control-proof"
+    }
+  }
+}

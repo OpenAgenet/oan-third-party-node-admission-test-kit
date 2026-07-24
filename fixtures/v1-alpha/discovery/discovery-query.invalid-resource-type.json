@@ -1,0 +1,38 @@
+{
+  "query": {
+    "resourceType": "unknown_resource_type",
+    "protocol": "https",
+    "authorizedDomains": [
+      "technology.software_engineering"
+    ],
+    "capabilityTags": [
+      "software_testing"
+    ],
+    "limit": 10,
+    "query": "Find resources with an unsupported resource type."
+  },
+  "allowedResourceTypes": [
+    "skill",
+    "mcp_server",
+    "agent_service"
+  ],
+  "allowedProtocols": [
+    "https",
+    "mcp",
+    "a2a"
+  ],
+  "allowedCapabilityTags": [
+    "code_generation",
+    "software_testing",
+    "tool_invocation",
+    "database_query"
+  ],
+  "discovery": {
+    "nodeId": "did:oan:INDS:8LcR3Vn5YpQw2Tx7Mb9Zd4Fa6GhKsEuJ",
+    "expectedAuthorizedDomains": [
+      "technology"
+    ]
+  },
+  "resources": [],
+  "expectedReasonCode": "RESOURCE_TYPE_INVALID"
+}

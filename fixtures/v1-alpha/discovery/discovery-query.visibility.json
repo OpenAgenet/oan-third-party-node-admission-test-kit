@@ -1,0 +1,271 @@
+{
+  "query": {
+    "resourceType": "skill",
+    "protocol": "https",
+    "authorizedDomains": [
+      "technology.software_engineering"
+    ],
+    "capabilityTags": [
+      "code_generation",
+      "software_testing"
+    ],
+    "limit": 10,
+    "query": "code review"
+  },
+  "discovery": {
+    "nodeId": "did:oan:INDS:8LcR3Vn5YpQw2Tx7Mb9Zd4Fa6GhKsEuJ",
+    "expectedAuthorizedDomains": [
+      "technology",
+      "trust_and_safety"
+    ]
+  },
+  "resources": [
+    {
+      "resourceId": "did:oan:SKLG:5HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+      "didDocument": {
+        "id": "did:oan:SKLG:5HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+        "oanMetadata": {
+          "resourceType": "skill",
+          "resourceDescription": {
+            "capabilityTags": [
+              "code_generation",
+              "software_testing"
+            ],
+            "name": "Code Review Automation Skill",
+            "description": "A software engineering skill for code review and test automation."
+          },
+          "authorizedDomains": [
+            "technology.software_engineering"
+          ],
+          "protocolBindings": [
+            {
+              "protocol": "https",
+              "endpoint": "https://fixture.openagenet.example/packages/code-review-skill",
+              "id": "#protocol-1",
+              "serviceRef": "#service-1"
+            }
+          ],
+          "lifecycleState": "active",
+          "subjectType": "skill"
+        },
+        "@context": [
+          "https://www.w3.org/ns/did/v1"
+        ],
+        "verificationMethod": [
+          {
+            "id": "did:oan:SKLG:5HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-1",
+            "type": "Ed25519VerificationKey2020",
+            "controller": "did:oan:SKLG:5HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+            "cryptoSuite": "ed25519-sha256",
+            "publicKeyMultibase": "zFixturePublicKeyMaterialForOfflineEvaluationOnly"
+          }
+        ],
+        "authentication": [
+          "did:oan:SKLG:5HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-1"
+        ],
+        "assertionMethod": [
+          "did:oan:SKLG:5HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-1"
+        ]
+      }
+    },
+    {
+      "resourceId": "did:oan:SKLG:1CPamx9LXiu6HUfr3ERcozBNZkw8KWht",
+      "didDocument": {
+        "id": "did:oan:SKLG:1CPamx9LXiu6HUfr3ERcozBNZkw8KWht",
+        "oanMetadata": {
+          "resourceType": "skill",
+          "resourceDescription": {
+            "capabilityTags": [
+              "sports_analytics"
+            ],
+            "name": "Sports Analytics Skill",
+            "description": "A sports analytics resource for athlete performance analysis."
+          },
+          "authorizedDomains": [
+            "sports_and_fitness.sports_analytics"
+          ],
+          "protocolBindings": [
+            {
+              "protocol": "https",
+              "endpoint": "https://fixture.openagenet.example/packages/sports-analytics",
+              "id": "#protocol-1",
+              "serviceRef": "#service-1"
+            }
+          ],
+          "lifecycleState": "active",
+          "subjectType": "skill"
+        },
+        "@context": [
+          "https://www.w3.org/ns/did/v1"
+        ],
+        "verificationMethod": [
+          {
+            "id": "did:oan:SKLG:1CPamx9LXiu6HUfr3ERcozBNZkw8KWht#key-1",
+            "type": "Ed25519VerificationKey2020",
+            "controller": "did:oan:SKLG:1CPamx9LXiu6HUfr3ERcozBNZkw8KWht",
+            "cryptoSuite": "ed25519-sha256",
+            "publicKeyMultibase": "zFixturePublicKeyMaterialForOfflineEvaluationOnly"
+          }
+        ],
+        "authentication": [
+          "did:oan:SKLG:1CPamx9LXiu6HUfr3ERcozBNZkw8KWht#key-1"
+        ],
+        "assertionMethod": [
+          "did:oan:SKLG:1CPamx9LXiu6HUfr3ERcozBNZkw8KWht#key-1"
+        ]
+      }
+    },
+    {
+      "resourceId": "did:oan:SKLG:8KWht5GTeq2DQbnyAMYjv7JVgs4FSdp1",
+      "didDocument": {
+        "id": "did:oan:SKLG:8KWht5GTeq2DQbnyAMYjv7JVgs4FSdp1",
+        "oanMetadata": {
+          "resourceType": "skill",
+          "resourceDescription": {
+            "capabilityTags": [
+              "code_generation",
+              "software_testing"
+            ],
+            "name": "Suspended Code Review Skill",
+            "description": "A suspended software engineering skill for code review and test automation."
+          },
+          "authorizedDomains": [
+            "technology.software_engineering"
+          ],
+          "protocolBindings": [
+            {
+              "protocol": "https",
+              "endpoint": "https://fixture.openagenet.example/packages/suspended",
+              "id": "#protocol-1",
+              "serviceRef": "#service-1"
+            }
+          ],
+          "lifecycleState": "suspended",
+          "subjectType": "skill"
+        },
+        "@context": [
+          "https://www.w3.org/ns/did/v1"
+        ],
+        "verificationMethod": [
+          {
+            "id": "did:oan:SKLG:8KWht5GTeq2DQbnyAMYjv7JVgs4FSdp1#key-1",
+            "type": "Ed25519VerificationKey2020",
+            "controller": "did:oan:SKLG:8KWht5GTeq2DQbnyAMYjv7JVgs4FSdp1",
+            "cryptoSuite": "ed25519-sha256",
+            "publicKeyMultibase": "zFixturePublicKeyMaterialForOfflineEvaluationOnly"
+          }
+        ],
+        "authentication": [
+          "did:oan:SKLG:8KWht5GTeq2DQbnyAMYjv7JVgs4FSdp1#key-1"
+        ],
+        "assertionMethod": [
+          "did:oan:SKLG:8KWht5GTeq2DQbnyAMYjv7JVgs4FSdp1#key-1"
+        ]
+      }
+    },
+    {
+      "resourceId": "did:oan:SKLG:FSdp1CPamx9LXiu6HUfr3ERcozBNZkw8",
+      "didDocument": {
+        "id": "did:oan:SKLG:FSdp1CPamx9LXiu6HUfr3ERcozBNZkw8",
+        "oanMetadata": {
+          "resourceType": "skill",
+          "resourceDescription": {
+            "capabilityTags": [
+              "code_generation",
+              "software_testing"
+            ],
+            "name": "MCP Protocol Code Review Skill",
+            "description": "A code review skill exposed through an MCP protocol endpoint."
+          },
+          "authorizedDomains": [
+            "technology.software_engineering"
+          ],
+          "protocolBindings": [
+            {
+              "protocol": "mcp",
+              "endpoint": "https://fixture.openagenet.example/mcp/protocol-mismatch",
+              "id": "#protocol-1",
+              "serviceRef": "#service-1"
+            }
+          ],
+          "lifecycleState": "active",
+          "subjectType": "skill"
+        },
+        "@context": [
+          "https://www.w3.org/ns/did/v1"
+        ],
+        "verificationMethod": [
+          {
+            "id": "did:oan:SKLG:FSdp1CPamx9LXiu6HUfr3ERcozBNZkw8#key-1",
+            "type": "Ed25519VerificationKey2020",
+            "controller": "did:oan:SKLG:FSdp1CPamx9LXiu6HUfr3ERcozBNZkw8",
+            "cryptoSuite": "ed25519-sha256",
+            "publicKeyMultibase": "zFixturePublicKeyMaterialForOfflineEvaluationOnly"
+          }
+        ],
+        "authentication": [
+          "did:oan:SKLG:FSdp1CPamx9LXiu6HUfr3ERcozBNZkw8#key-1"
+        ],
+        "assertionMethod": [
+          "did:oan:SKLG:FSdp1CPamx9LXiu6HUfr3ERcozBNZkw8#key-1"
+        ]
+      }
+    },
+    {
+      "resourceId": "did:oan:MCLG:NZkw8KWht5GTeq2DQbnyAMYjv7JVgs4F",
+      "didDocument": {
+        "id": "did:oan:MCLG:NZkw8KWht5GTeq2DQbnyAMYjv7JVgs4F",
+        "oanMetadata": {
+          "resourceType": "mcp_server",
+          "resourceDescription": {
+            "capabilityTags": [
+              "database_query"
+            ],
+            "name": "Database Query MCP Server",
+            "description": "An MCP server for database query workflows."
+          },
+          "authorizedDomains": [
+            "technology.software_engineering"
+          ],
+          "protocolBindings": [
+            {
+              "protocol": "https",
+              "endpoint": "https://fixture.openagenet.example/packages/tag-mismatch",
+              "id": "#protocol-1",
+              "serviceRef": "#service-1"
+            }
+          ],
+          "lifecycleState": "active",
+          "subjectType": "mcp_server"
+        },
+        "@context": [
+          "https://www.w3.org/ns/did/v1"
+        ],
+        "verificationMethod": [
+          {
+            "id": "did:oan:MCLG:NZkw8KWht5GTeq2DQbnyAMYjv7JVgs4F#key-1",
+            "type": "Ed25519VerificationKey2020",
+            "controller": "did:oan:MCLG:NZkw8KWht5GTeq2DQbnyAMYjv7JVgs4F",
+            "cryptoSuite": "ed25519-sha256",
+            "publicKeyMultibase": "zFixturePublicKeyMaterialForOfflineEvaluationOnly"
+          }
+        ],
+        "authentication": [
+          "did:oan:MCLG:NZkw8KWht5GTeq2DQbnyAMYjv7JVgs4F#key-1"
+        ],
+        "assertionMethod": [
+          "did:oan:MCLG:NZkw8KWht5GTeq2DQbnyAMYjv7JVgs4F#key-1"
+        ]
+      }
+    }
+  ],
+  "expectedVisibleResourceIds": [
+    "did:oan:SKLG:5HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu"
+  ],
+  "expectedHiddenResourceIds": [
+    "did:oan:SKLG:1CPamx9LXiu6HUfr3ERcozBNZkw8KWht",
+    "did:oan:SKLG:8KWht5GTeq2DQbnyAMYjv7JVgs4FSdp1",
+    "did:oan:SKLG:FSdp1CPamx9LXiu6HUfr3ERcozBNZkw8",
+    "did:oan:MCLG:NZkw8KWht5GTeq2DQbnyAMYjv7JVgs4F"
+  ]
+}

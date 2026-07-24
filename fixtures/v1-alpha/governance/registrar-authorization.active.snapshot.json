@@ -1,0 +1,35 @@
+{
+  "chain": {
+    "network": "oan-local-governance-fixture",
+    "packageId": "0x0an_governance_fixture_package",
+    "objectId": "0x0an_registrar_grant_0001",
+    "objectVersion": "42",
+    "transactionDigest": "9dXB8n1sRk7Hqmv4bE9uThq2x9ZX2N7xKfYjR9R5dQnA",
+    "eventDigest": "8oANRegGrantActiveFixtureDigest111111111111111111",
+    "checkpoint": "314159",
+    "queriedAt": "2026-07-24T00:00:00.000Z"
+  },
+  "node": {
+    "did": "did:oan:INRG:11111111111111111111111111111111",
+    "role": "registrar",
+    "lifecycleState": "active",
+    "authorizedDomains": [
+      "technology.software_engineering",
+      "research_and_development"
+    ]
+  },
+  "credentialSubject": {
+    "id": "did:oan:INRG:11111111111111111111111111111111",
+    "role": "registrar",
+    "lifecycleState": "active",
+    "authorizedDomains": [
+      "technology.software_engineering",
+      "research_and_development"
+    ]
+  },
+  "expectedResult": {
+    "valid": true,
+    "reasonCode": "GOVERNANCE_AUTHORIZATION_ACTIVE"
+  },
+  "provenanceRef": "provenance/derived-fixture-source.json"
+}

@@ -28,8 +28,11 @@ describe("self-check runner and reports", () => {
     expect(report.summary.pass).toBeGreaterThan(0);
     expect(results.every((result) => result.passed === true && result.verdict === "PASS")).toBe(true);
     expect(report.reportHash).toMatch(/^sha256:/);
+    expect(report.configHash).toMatch(/^sha256:/);
+    expect(report.environment.nodeVersion).toMatch(/^v/);
     expect(renderMarkdownReport(report)).toContain("OAN Node Admission Test Report");
-    expect(renderMarkdownReport(report)).toContain("| Verdict | Passed |");
+    expect(renderMarkdownReport(report)).toContain("## Independence Statement");
+    expect(renderMarkdownReport(report)).toContain("| Verdict | Passed | Duration |");
   });
 
   it("reports unmet network preconditions as explicit FAIL instead of skip", async () => {

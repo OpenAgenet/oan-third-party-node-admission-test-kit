@@ -1,0 +1,13 @@
+// Copyright (c) 2026 China Academy of Information and Communications Technology
+//
+// Initial author: JINLIANG XU
+// Email: xujinliang@caict.ac.cn
+
+import { describe, it } from "vitest";
+import { expectRequirementCheckPass } from "./requirementCheckHelper.js";
+
+describe("2.4.2-1 active-state", () => {
+  it("passes REQ-2.4.2-01", async () => {
+    await expectRequirementCheckPass("REQ-2.4.2-01");
+  });
+});

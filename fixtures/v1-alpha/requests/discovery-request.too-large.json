@@ -1,0 +1,9 @@
+{
+  "method": "POST",
+  "bodyBytes": 524288,
+  "maxBodyBytes": 262144,
+  "body": {
+    "query": "oversized fixture"
+  },
+  "expectedReasonCode": "REQUEST_BODY_TOO_LARGE"
+}

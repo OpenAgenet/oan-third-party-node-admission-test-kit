@@ -1,0 +1,8 @@
+{
+  "status": 200,
+  "body": {
+    "ok": true,
+    "service": "oan-node-fixture",
+    "version": "0.1.0-alpha.0"
+  }
+}

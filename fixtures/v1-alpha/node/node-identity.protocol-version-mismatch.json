@@ -1,0 +1,77 @@
+{
+  "config": {
+    "nodeId": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+    "role": "registrar",
+    "endpoint": "https://registrar.fixture.openagenet.example/api/registrar",
+    "protocolVersion": "oan-resource-2026",
+    "lifecycleState": "active",
+    "authorizedDomains": [
+      "technology",
+      "trust_and_safety"
+    ]
+  },
+  "didDocument": {
+    "id": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+    "service": [
+      {
+        "type": "OANRegistrarService",
+        "serviceEndpoint": "https://registrar.fixture.openagenet.example/api/registrar",
+        "id": "#service-1"
+      }
+    ],
+    "oanMetadata": {
+      "subjectType": "infrastructure_node",
+      "nodeRole": "registrar",
+      "protocolVersion": "v1-beta",
+      "lifecycleState": "active",
+      "authorizedDomains": [
+        "technology",
+        "trust_and_safety"
+      ],
+      "resourceType": "infrastructure_node"
+    },
+    "@context": [
+      "https://www.w3.org/ns/did/v1"
+    ],
+    "verificationMethod": [
+      {
+        "id": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-1",
+        "type": "Ed25519VerificationKey2020",
+        "controller": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+        "cryptoSuite": "ed25519-sha256",
+        "publicKeyMultibase": "zFixturePublicKeyMaterialForOfflineEvaluationOnly"
+      }
+    ],
+    "authentication": [
+      "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-1"
+    ],
+    "assertionMethod": [
+      "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-1"
+    ]
+  },
+  "mockStatus": {
+    "nodeId": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+    "role": "registrar",
+    "endpoint": "https://registrar.fixture.openagenet.example/api/registrar",
+    "protocolVersion": "oan-resource-2026",
+    "lifecycleState": "active",
+    "authorizedDomains": [
+      "technology",
+      "trust_and_safety"
+    ]
+  },
+  "credential": {
+    "issuer": "did:oan:INRT:7YpQm9Kx2VnRb6Ts3WfHa4Cd5Ej8LgNz",
+    "credentialSubject": {
+      "id": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+      "role": "registrar",
+      "lifecycleState": "active",
+      "serviceEndpoint": "https://registrar.fixture.openagenet.example/api/registrar",
+      "authorizedDomains": [
+        "technology",
+        "trust_and_safety"
+      ]
+    }
+  },
+  "expectedReasonCode": "NODE_IDENTITY_MISMATCH"
+}

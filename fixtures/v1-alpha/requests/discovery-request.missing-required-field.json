@@ -1,0 +1,9 @@
+{
+  "method": "POST",
+  "body": {
+    "authorizedDomains": [
+      "technology"
+    ]
+  },
+  "expectedReasonCode": "REQUIRED_FIELD_MISSING"
+}

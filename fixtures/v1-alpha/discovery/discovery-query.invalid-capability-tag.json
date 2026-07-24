@@ -1,0 +1,38 @@
+{
+  "query": {
+    "resourceType": "skill",
+    "protocol": "https",
+    "authorizedDomains": [
+      "technology.software_engineering"
+    ],
+    "capabilityTags": [
+      "unsupported_fixture_tag"
+    ],
+    "limit": 10,
+    "query": "Find resources with an unsupported capability tag."
+  },
+  "allowedResourceTypes": [
+    "skill",
+    "mcp_server",
+    "agent_service"
+  ],
+  "allowedProtocols": [
+    "https",
+    "mcp",
+    "a2a"
+  ],
+  "allowedCapabilityTags": [
+    "code_generation",
+    "software_testing",
+    "tool_invocation",
+    "database_query"
+  ],
+  "discovery": {
+    "nodeId": "did:oan:INDS:8LcR3Vn5YpQw2Tx7Mb9Zd4Fa6GhKsEuJ",
+    "expectedAuthorizedDomains": [
+      "technology"
+    ]
+  },
+  "resources": [],
+  "expectedReasonCode": "CAPABILITY_TAG_INVALID"
+}

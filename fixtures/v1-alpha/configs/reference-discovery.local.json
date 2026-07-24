@@ -1,0 +1,22 @@
+{
+  "profile": "self-check",
+  "subjectName": "V1-alpha fixed discovery fixture",
+  "protocolVersion": "oan-resource-2026",
+  "resourceNamespace": "fixture",
+  "node": {
+    "id": "fixture-discovery",
+    "did": "did:oan:INDS:8LcR3Vn5YpQw2Tx7Mb9Zd4Fa6GhKsEuJ",
+    "role": "discovery",
+    "baseUrl": "https://discovery.fixture.openagenet.example",
+    "expectedAuthorizedDomains": [
+      "technology",
+      "trust_and_safety",
+      "research_and_development"
+    ],
+    "expectedLifecycleState": "active"
+  },
+  "execution": {
+    "allowNetwork": false,
+    "timeoutMs": 10000
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "profile": "self-check",
+  "nodeId": "fixture-registrar",
+  "nodeRole": "registrar",
+  "summary": {
+    "pass": 8,
+    "fail": 0,
+    "total": 8,
+    "outcome": "pass"
+  },
+  "caseIds": [
+    "config.node-identity",
+    "domain.taxonomy-loaded",
+    "domain.expected-node-domains-valid",
+    "domain.wildcard-exclusive",
+    "domain.parent-covers-child",
+    "domain.child-does-not-cover-parent",
+    "domain.max-116-accepted",
+    "domain.max-117-rejected"
+  ]
+}

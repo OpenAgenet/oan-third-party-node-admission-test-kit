@@ -1,0 +1,9 @@
+{
+  "holderDomains": [
+    "technology.software_engineering"
+  ],
+  "requestedDomains": [
+    "technology"
+  ],
+  "expectedReasonCode": "DOMAIN_OUT_OF_SCOPE"
+}

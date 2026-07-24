@@ -1,0 +1,31 @@
+{
+  "request": {
+    "headers": {
+      "authorization": "Bearer super-secret-token",
+      "cookie": "sid=super-secret-cookie",
+      "Set-Cookie": "session=super-secret-set-cookie; HttpOnly",
+      "x-api-key": "super-secret-api-key"
+    },
+    "body": {
+      "privateKey": "private-key-fixture",
+      "sshPrivateKey": "-----BEGIN OPENSSH PRIVATE KEY-----\nsuper-secret-private-key-fixture\n-----END OPENSSH PRIVATE KEY-----",
+      "nodeId": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+      "databaseUrl": "postgres://fixture-user:super-secret-db-password@127.0.0.1:5432/oan",
+      "mysqlUrl": "mysql://fixture-user:super-secret-db-password@127.0.0.1:3306/oan",
+      "mongoUrl": "mongodb://fixture-user:super-secret-db-password@127.0.0.1:27017/oan",
+      "localPath": "C:\\Users\\fixture\\secrets\\governance.json",
+      "posixHomePath": "/home/fixture/.ssh/id_ed25519",
+      "posixEtcPath": "/etc/oan/secret.env",
+      "nested": {
+        "ApiToken": "super-secret-nested-token",
+        "bearer": "Bearer super-secret-nested-bearer"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    }
+  }
+}

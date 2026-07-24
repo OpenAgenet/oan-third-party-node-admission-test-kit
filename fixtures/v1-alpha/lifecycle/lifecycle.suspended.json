@@ -1,0 +1,5 @@
+{
+  "lifecycleState": "suspended",
+  "expectedValidity": "inactive",
+  "expectedReasonCode": "LIFECYCLE_SUSPENDED"
+}

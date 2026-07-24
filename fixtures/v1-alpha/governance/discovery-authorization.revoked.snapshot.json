@@ -1,0 +1,34 @@
+{
+  "chain": {
+    "network": "oan-local-governance-fixture",
+    "packageId": "0x0an_governance_fixture_package",
+    "objectId": "0x0an_discovery_grant_0002",
+    "objectVersion": "43",
+    "transactionDigest": "7zXB8n1sRk7Hqmv4bE9uThq2x9ZX2N7xKfYjR9R5dRvB",
+    "eventDigest": "7oANDisGrantRevokedFixtureDigest22222222222222222",
+    "checkpoint": "314160",
+    "queriedAt": "2026-07-24T00:00:00.000Z"
+  },
+  "node": {
+    "did": "did:oan:INDS:33333333333333333333333333333333",
+    "role": "discovery",
+    "lifecycleState": "revoked",
+    "authorizedDomains": [
+      "technology.software_engineering"
+    ]
+  },
+  "credentialSubject": {
+    "id": "did:oan:INDS:33333333333333333333333333333333",
+    "role": "discovery",
+    "lifecycleState": "revoked",
+    "authorizedDomains": [
+      "technology.software_engineering"
+    ]
+  },
+  "expectedResult": {
+    "valid": false,
+    "reasonCode": "GOVERNANCE_NODE_REVOKED"
+  },
+  "expectedReasonCode": "GOVERNANCE_NODE_REVOKED",
+  "provenanceRef": "provenance/derived-fixture-source.json"
+}

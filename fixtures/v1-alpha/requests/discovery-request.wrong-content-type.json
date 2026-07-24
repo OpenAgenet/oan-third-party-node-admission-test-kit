@@ -1,0 +1,8 @@
+{
+  "method": "POST",
+  "contentType": "text/plain",
+  "body": {
+    "query": "Find code review resources"
+  },
+  "expectedReasonCode": "UNSUPPORTED_CONTENT_TYPE"
+}

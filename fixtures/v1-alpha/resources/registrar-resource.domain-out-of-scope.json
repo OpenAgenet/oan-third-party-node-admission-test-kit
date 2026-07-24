@@ -1,0 +1,119 @@
+{
+  "resourceId": "did:oan:SKLG:9XnQp2Vm8RdT1Za6WcY5Ns7Bf3GjLeTu",
+  "expectedReasonCode": "DOMAIN_OUT_OF_SCOPE",
+  "registrar": {
+    "nodeId": "did:oan:INRG:2LmN8Pq5Rs7Tu9Vw3Xy4Za6Bc8DeFjGh",
+    "expectedAuthorizedDomains": [
+      "finance_and_business"
+    ]
+  },
+  "didDocument": {
+    "id": "did:oan:SKLG:9XnQp2Vm8RdT1Za6WcY5Ns7Bf3GjLeTu",
+    "oanMetadata": {
+      "subjectType": "skill",
+      "resourceType": "skill",
+      "resourceDescription": {
+        "name": "Sports Analytics Skill Fixture",
+        "capabilityTags": [
+          "sports_analytics"
+        ],
+        "description": "A deterministic out-of-scope fixture."
+      },
+      "authorizedDomains": [
+        "sports_and_fitness.sports_analytics"
+      ],
+      "protocolBindings": [
+        {
+          "protocol": "https",
+          "endpoint": "https://fixture.openagenet.example/packages/sports-analytics",
+          "id": "#protocol-1",
+          "serviceRef": "#service-1"
+        }
+      ],
+      "lifecycleState": "active",
+      "packageInfo": {
+        "packageHash": "sha256:2e11435f4960e59ab33bd330c2d58528deb76b1b5d8ae3afc174eb1d40ffa7ec",
+        "metadataHash": "sha256:7ed4e1102307442807668ffd8b39e1e038f534ebe9b2f6b8681cd653c9dbfe6b",
+        "hashAlgorithm": "sha256"
+      }
+    },
+    "@context": [
+      "https://www.w3.org/ns/did/v1"
+    ],
+    "verificationMethod": [
+      {
+        "id": "did:oan:SKLG:9XnQp2Vm8RdT1Za6WcY5Ns7Bf3GjLeTu#key-1",
+        "type": "Ed25519VerificationKey2020",
+        "controller": "did:oan:SKLG:9XnQp2Vm8RdT1Za6WcY5Ns7Bf3GjLeTu",
+        "cryptoSuite": "ed25519-sha256",
+        "publicKeyMultibase": "zFixturePublicKeyMaterialForOfflineEvaluationOnly"
+      }
+    ],
+    "authentication": [
+      "did:oan:SKLG:9XnQp2Vm8RdT1Za6WcY5Ns7Bf3GjLeTu#key-1"
+    ],
+    "assertionMethod": [
+      "did:oan:SKLG:9XnQp2Vm8RdT1Za6WcY5Ns7Bf3GjLeTu#key-1"
+    ]
+  },
+  "credential": {
+    "credentialSubject": {
+      "id": "did:oan:SKLG:9XnQp2Vm8RdT1Za6WcY5Ns7Bf3GjLeTu",
+      "authorizedDomains": [
+        "sports_and_fitness.sports_analytics"
+      ],
+      "resourceDid": "did:oan:SKLG:9XnQp2Vm8RdT1Za6WcY5Ns7Bf3GjLeTu",
+      "resourceType": "skill",
+      "didDocumentHash": "sha256:cd73772d23f2504a1ef1749a707dec46e350659788d2a6c28b38fc672363f597",
+      "metadataHash": "sha256:7ed4e1102307442807668ffd8b39e1e038f534ebe9b2f6b8681cd653c9dbfe6b",
+      "packageHash": "sha256:2e11435f4960e59ab33bd330c2d58528deb76b1b5d8ae3afc174eb1d40ffa7ec",
+      "packageVersion": "1.0.0",
+      "hashAlgorithm": "sha256",
+      "lifecycleState": "active"
+    }
+  },
+  "resourceType": "skill",
+  "packageVersion": "1.0.0",
+  "hashAlgorithm": "sha256",
+  "didDocumentHash": "sha256:cd73772d23f2504a1ef1749a707dec46e350659788d2a6c28b38fc672363f597",
+  "metadataHash": "sha256:7ed4e1102307442807668ffd8b39e1e038f534ebe9b2f6b8681cd653c9dbfe6b",
+  "packageHash": "sha256:2e11435f4960e59ab33bd330c2d58528deb76b1b5d8ae3afc174eb1d40ffa7ec",
+  "metadata": {
+    "resourceDid": "did:oan:SKLG:9XnQp2Vm8RdT1Za6WcY5Ns7Bf3GjLeTu",
+    "resourceType": "skill",
+    "subjectType": "skill",
+    "name": "Sports Analytics Skill Fixture",
+    "description": "A deterministic out-of-scope fixture.",
+    "capabilityTags": [
+      "sports_analytics"
+    ],
+    "authorizedDomains": [
+      "sports_and_fitness.sports_analytics"
+    ],
+    "protocolBindings": [
+      {
+        "protocol": "https",
+        "endpoint": "https://fixture.openagenet.example/packages/sports-analytics",
+        "id": "#protocol-1",
+        "serviceRef": "#service-1"
+      }
+    ],
+    "lifecycleState": "active",
+    "packageVersion": "1.0.0",
+    "packageHash": "sha256:2e11435f4960e59ab33bd330c2d58528deb76b1b5d8ae3afc174eb1d40ffa7ec",
+    "metadataHash": "sha256:7ed4e1102307442807668ffd8b39e1e038f534ebe9b2f6b8681cd653c9dbfe6b",
+    "hashAlgorithm": "sha256"
+  },
+  "subjectControlProof": {
+    "challenge": {
+      "subjectDid": "did:oan:SKLG:9XnQp2Vm8RdT1Za6WcY5Ns7Bf3GjLeTu",
+      "didDocumentHash": "sha256:cd73772d23f2504a1ef1749a707dec46e350659788d2a6c28b38fc672363f597",
+      "purpose": "resource-registration"
+    },
+    "proof": {
+      "type": "DataIntegrityProof",
+      "proofPurpose": "authentication",
+      "proofValue": "fixture-subject-control-proof"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "query": {
+    "authorizedDomains": [
+      "technology.software_engineering"
+    ],
+    "limit": 10,
+    "query": "AI"
+  },
+  "discovery": {
+    "nodeId": "did:oan:INDS:8LcR3Vn5YpQw2Tx7Mb9Zd4Fa6GhKsEuJ",
+    "expectedAuthorizedDomains": [
+      "technology",
+      "trust_and_safety"
+    ]
+  },
+  "resources": [],
+  "expectedReasonCode": "QUERY_TOO_SHORT"
+}

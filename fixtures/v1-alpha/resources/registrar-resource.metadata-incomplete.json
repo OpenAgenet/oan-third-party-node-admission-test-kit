@@ -1,0 +1,99 @@
+{
+  "resourceId": "did:oan:SKLG:DQbnyAMYjv7JVgs4FSdp1CPamx9LXiu6",
+  "expectedReasonCode": "RESOURCE_METADATA_INCOMPLETE",
+  "registrar": {
+    "nodeId": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+    "expectedAuthorizedDomains": [
+      "technology"
+    ]
+  },
+  "didDocument": {
+    "id": "did:oan:SKLG:DQbnyAMYjv7JVgs4FSdp1CPamx9LXiu6",
+    "oanMetadata": {
+      "subjectType": "resource",
+      "resourceDescription": {
+        "name": "Metadata Incomplete Fixture",
+        "description": "Rejected because resourceType and protocolBindings are required."
+      },
+      "authorizedDomains": [
+        "technology.software_engineering"
+      ],
+      "lifecycleState": "active",
+      "packageInfo": {
+        "packageHash": "sha256:20a9ddadf59492076f33ff521a2a531f75e90fc9bed33ff67dfe04f8eb66f69c",
+        "metadataHash": "sha256:85ac35ae6681f8b4ab4c0623b50fbc1fcdf889a8d7cf23c883c3cae4fc669984",
+        "hashAlgorithm": "sha256"
+      }
+    },
+    "@context": [
+      "https://www.w3.org/ns/did/v1"
+    ],
+    "verificationMethod": [
+      {
+        "id": "did:oan:SKLG:DQbnyAMYjv7JVgs4FSdp1CPamx9LXiu6#key-1",
+        "type": "Ed25519VerificationKey2020",
+        "controller": "did:oan:SKLG:DQbnyAMYjv7JVgs4FSdp1CPamx9LXiu6",
+        "cryptoSuite": "ed25519-sha256",
+        "publicKeyMultibase": "zFixturePublicKeyMaterialForOfflineEvaluationOnly"
+      }
+    ],
+    "authentication": [
+      "did:oan:SKLG:DQbnyAMYjv7JVgs4FSdp1CPamx9LXiu6#key-1"
+    ],
+    "assertionMethod": [
+      "did:oan:SKLG:DQbnyAMYjv7JVgs4FSdp1CPamx9LXiu6#key-1"
+    ]
+  },
+  "credential": {
+    "issuer": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+    "credentialSubject": {
+      "id": "did:oan:SKLG:DQbnyAMYjv7JVgs4FSdp1CPamx9LXiu6",
+      "authorizedDomains": [
+        "technology.software_engineering"
+      ],
+      "resourceDid": "did:oan:SKLG:DQbnyAMYjv7JVgs4FSdp1CPamx9LXiu6",
+      "resourceType": "skill",
+      "didDocumentHash": "sha256:4bb63071651cb1a3931570614829c5decf06de72d8aabfd35dc4685ea21d58b5",
+      "metadataHash": "sha256:85ac35ae6681f8b4ab4c0623b50fbc1fcdf889a8d7cf23c883c3cae4fc669984",
+      "packageHash": "sha256:20a9ddadf59492076f33ff521a2a531f75e90fc9bed33ff67dfe04f8eb66f69c",
+      "packageVersion": "1.0.0",
+      "hashAlgorithm": "sha256",
+      "lifecycleState": "active"
+    }
+  },
+  "resourceType": "skill",
+  "packageVersion": "1.0.0",
+  "hashAlgorithm": "sha256",
+  "didDocumentHash": "sha256:4bb63071651cb1a3931570614829c5decf06de72d8aabfd35dc4685ea21d58b5",
+  "metadataHash": "sha256:85ac35ae6681f8b4ab4c0623b50fbc1fcdf889a8d7cf23c883c3cae4fc669984",
+  "packageHash": "sha256:20a9ddadf59492076f33ff521a2a531f75e90fc9bed33ff67dfe04f8eb66f69c",
+  "metadata": {
+    "resourceDid": "did:oan:SKLG:DQbnyAMYjv7JVgs4FSdp1CPamx9LXiu6",
+    "resourceType": "skill",
+    "subjectType": "skill",
+    "name": "Metadata Incomplete Fixture",
+    "description": "Rejected because resourceType and protocolBindings are required.",
+    "capabilityTags": [],
+    "authorizedDomains": [
+      "technology.software_engineering"
+    ],
+    "protocolBindings": [],
+    "lifecycleState": "active",
+    "packageVersion": "1.0.0",
+    "packageHash": "sha256:20a9ddadf59492076f33ff521a2a531f75e90fc9bed33ff67dfe04f8eb66f69c",
+    "metadataHash": "sha256:85ac35ae6681f8b4ab4c0623b50fbc1fcdf889a8d7cf23c883c3cae4fc669984",
+    "hashAlgorithm": "sha256"
+  },
+  "subjectControlProof": {
+    "challenge": {
+      "subjectDid": "did:oan:SKLG:DQbnyAMYjv7JVgs4FSdp1CPamx9LXiu6",
+      "didDocumentHash": "sha256:4bb63071651cb1a3931570614829c5decf06de72d8aabfd35dc4685ea21d58b5",
+      "purpose": "resource-registration"
+    },
+    "proof": {
+      "type": "DataIntegrityProof",
+      "proofPurpose": "authentication",
+      "proofValue": "fixture-subject-control-proof"
+    }
+  }
+}

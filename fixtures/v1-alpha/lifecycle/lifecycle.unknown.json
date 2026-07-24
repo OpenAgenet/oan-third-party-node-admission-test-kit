@@ -1,0 +1,5 @@
+{
+  "lifecycleState": "pending_review",
+  "expectedValidity": "inactive",
+  "expectedReasonCode": "LIFECYCLE_STATE_INVALID"
+}

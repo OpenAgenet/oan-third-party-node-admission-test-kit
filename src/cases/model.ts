@@ -14,6 +14,7 @@ export type CaseResult = {
   passed: boolean;
   verdict: "PASS" | "FAIL";
   message: string;
+  durationMs?: number;
   evidence?: unknown;
 };
 

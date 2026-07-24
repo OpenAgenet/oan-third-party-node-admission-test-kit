@@ -1,0 +1,22 @@
+{
+  "query": {
+    "resourceType": "skill",
+    "protocol": "https",
+    "authorizedDomains": [
+      "technology.software_engineering"
+    ],
+    "capabilityTags": [
+      "software_testing"
+    ],
+    "limit": 1000,
+    "query": "Find resources with an oversized limit."
+  },
+  "discovery": {
+    "nodeId": "did:oan:INDS:8LcR3Vn5YpQw2Tx7Mb9Zd4Fa6GhKsEuJ",
+    "expectedAuthorizedDomains": [
+      "technology"
+    ]
+  },
+  "resources": [],
+  "expectedReasonCode": "LIMIT_INVALID"
+}

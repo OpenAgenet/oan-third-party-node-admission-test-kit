@@ -9,8 +9,12 @@ const endpointSchema = z.string().url().optional();
 
 export const nodeAdmissionConfigSchema = z.object({
   profile: z.enum(["self-check", "reference", "formal"]).default("self-check"),
+  subjectName: z.string().min(1).optional(),
+  protocolVersion: z.string().min(1).default("v1-alpha"),
+  resourceNamespace: z.string().min(1).default("fixture"),
   node: z.object({
     id: z.string().min(1),
+    did: z.string().min(1).optional(),
     role: z.enum(["registrar", "discovery"]),
     baseUrl: endpointSchema,
     endpoints: z
@@ -23,6 +27,7 @@ export const nodeAdmissionConfigSchema = z.object({
       })
       .default({}),
     expectedAuthorizedDomains: z.array(z.string()).default([]),
+    expectedLifecycleState: z.enum(["active", "suspended", "revoked"]).default("active"),
   }),
   execution: z
     .object({

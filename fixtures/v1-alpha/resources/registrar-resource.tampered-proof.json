@@ -1,0 +1,120 @@
+{
+  "resourceId": "did:oan:SKLG:amx9LXiu6HUfr3ERcozBNZkw8KWht5GT",
+  "registrar": {
+    "nodeId": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+    "expectedAuthorizedDomains": [
+      "technology"
+    ]
+  },
+  "didDocument": {
+    "id": "did:oan:SKLG:amx9LXiu6HUfr3ERcozBNZkw8KWht5GT",
+    "oanMetadata": {
+      "subjectType": "skill",
+      "resourceType": "skill",
+      "resourceDescription": {
+        "name": "Tampered Proof Fixture",
+        "capabilityTags": [
+          "software_testing"
+        ],
+        "description": "A negative fixture with missing proof fields."
+      },
+      "packageInfo": {
+        "packageHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "metadataHash": "sha256:fd972fed5147fe84c39d3b881bf7753e90a0713a0f1f752f45cf46221d0a0ab1",
+        "hashAlgorithm": "sha256"
+      },
+      "authorizedDomains": [
+        "technology.software_engineering"
+      ],
+      "protocolBindings": [
+        {
+          "protocol": "https",
+          "endpoint": "https://fixture.openagenet.example/packages/tampered-proof",
+          "id": "#protocol-1",
+          "serviceRef": "#service-1"
+        }
+      ],
+      "lifecycleState": "active"
+    },
+    "@context": [
+      "https://www.w3.org/ns/did/v1"
+    ],
+    "verificationMethod": [
+      {
+        "id": "did:oan:SKLG:amx9LXiu6HUfr3ERcozBNZkw8KWht5GT#key-1",
+        "type": "Ed25519VerificationKey2020",
+        "controller": "did:oan:SKLG:amx9LXiu6HUfr3ERcozBNZkw8KWht5GT",
+        "cryptoSuite": "ed25519-sha256",
+        "publicKeyMultibase": "zFixturePublicKeyMaterialForOfflineEvaluationOnly"
+      }
+    ],
+    "authentication": [
+      "did:oan:SKLG:amx9LXiu6HUfr3ERcozBNZkw8KWht5GT#key-1"
+    ],
+    "assertionMethod": [
+      "did:oan:SKLG:amx9LXiu6HUfr3ERcozBNZkw8KWht5GT#key-1"
+    ]
+  },
+  "credential": {
+    "issuer": "did:oan:INRG:5LmN8Pq5Rs7Tu9Vw3Xy4Za6Bc8DeFjGh",
+    "credentialSubject": {
+      "id": "did:oan:SKLG:amx9LXiu6HUfr3ERcozBNZkw8KWht5GT",
+      "authorizedDomains": [
+        "technology.software_engineering"
+      ],
+      "resourceType": "skill",
+      "resourceDid": "did:oan:SKLG:amx9LXiu6HUfr3ERcozBNZkw8KWht5GT",
+      "didDocumentHash": "sha256:dabe99ba80e923f73ac1c748990b8a63f9b4c60f95c94cd2846a31c888bc5498",
+      "metadataHash": "sha256:fd972fed5147fe84c39d3b881bf7753e90a0713a0f1f752f45cf46221d0a0ab1",
+      "packageHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "packageVersion": "1.0.0",
+      "hashAlgorithm": "sha256",
+      "lifecycleState": "active"
+    }
+  },
+  "expectedReasonCode": "CREDENTIAL_ISSUER_MISMATCH",
+  "resourceType": "skill",
+  "packageVersion": "1.0.0",
+  "hashAlgorithm": "sha256",
+  "didDocumentHash": "sha256:dabe99ba80e923f73ac1c748990b8a63f9b4c60f95c94cd2846a31c888bc5498",
+  "metadataHash": "sha256:fd972fed5147fe84c39d3b881bf7753e90a0713a0f1f752f45cf46221d0a0ab1",
+  "packageHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "metadata": {
+    "resourceDid": "did:oan:SKLG:amx9LXiu6HUfr3ERcozBNZkw8KWht5GT",
+    "resourceType": "skill",
+    "subjectType": "skill",
+    "name": "Tampered Proof Fixture",
+    "description": "A negative fixture with missing proof fields.",
+    "capabilityTags": [
+      "software_testing"
+    ],
+    "authorizedDomains": [
+      "technology.software_engineering"
+    ],
+    "protocolBindings": [
+      {
+        "protocol": "https",
+        "endpoint": "https://fixture.openagenet.example/packages/tampered-proof",
+        "id": "#protocol-1",
+        "serviceRef": "#service-1"
+      }
+    ],
+    "lifecycleState": "active",
+    "packageVersion": "1.0.0",
+    "packageHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "metadataHash": "sha256:fd972fed5147fe84c39d3b881bf7753e90a0713a0f1f752f45cf46221d0a0ab1",
+    "hashAlgorithm": "sha256"
+  },
+  "subjectControlProof": {
+    "challenge": {
+      "subjectDid": "did:oan:SKLG:amx9LXiu6HUfr3ERcozBNZkw8KWht5GT",
+      "didDocumentHash": "sha256:dabe99ba80e923f73ac1c748990b8a63f9b4c60f95c94cd2846a31c888bc5498",
+      "purpose": "resource-registration"
+    },
+    "proof": {
+      "type": "DataIntegrityProof",
+      "proofPurpose": "authentication",
+      "proofValue": "fixture-subject-control-proof"
+    }
+  }
+}

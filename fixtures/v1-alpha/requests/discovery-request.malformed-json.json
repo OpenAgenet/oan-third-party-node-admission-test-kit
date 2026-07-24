@@ -1,0 +1,5 @@
+{
+  "method": "POST",
+  "body": "not-json",
+  "expectedReasonCode": "MALFORMED_JSON"
+}

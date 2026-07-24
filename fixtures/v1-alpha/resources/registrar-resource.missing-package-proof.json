@@ -1,0 +1,124 @@
+{
+  "resourceId": "did:oan:SKLG:Teq2DQbnyAMYjv7JVgs4FSdp1CPamx9L",
+  "expectedReasonCode": "RESOURCE_PROOF_INCOMPLETE",
+  "registrar": {
+    "nodeId": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+    "expectedAuthorizedDomains": [
+      "technology"
+    ]
+  },
+  "didDocument": {
+    "id": "did:oan:SKLG:Teq2DQbnyAMYjv7JVgs4FSdp1CPamx9L",
+    "oanMetadata": {
+      "subjectType": "skill",
+      "resourceType": "skill",
+      "resourceDescription": {
+        "name": "Missing Package Proof Fixture",
+        "capabilityTags": [
+          "software_testing"
+        ],
+        "description": "Rejected because packageProof is absent."
+      },
+      "authorizedDomains": [
+        "technology.software_engineering"
+      ],
+      "protocolBindings": [
+        {
+          "protocol": "https",
+          "endpoint": "https://fixture.openagenet.example/packages/missing-package-proof",
+          "id": "#protocol-1",
+          "serviceRef": "#service-1"
+        }
+      ],
+      "lifecycleState": "active",
+      "packageInfo": {
+        "packageHash": "sha256:674a72a0eef8cb7b82cc12d835e393e52de3b2077dae0e447826fd7af247c644",
+        "metadataHash": "sha256:502901090d007f782b660422b6c5a0f998580dbf39a27f5e5f8f77db90f68113",
+        "hashAlgorithm": "sha256"
+      }
+    },
+    "@context": [
+      "https://www.w3.org/ns/did/v1"
+    ],
+    "verificationMethod": [
+      {
+        "id": "did:oan:SKLG:Teq2DQbnyAMYjv7JVgs4FSdp1CPamx9L#key-1",
+        "type": "Ed25519VerificationKey2020",
+        "controller": "did:oan:SKLG:Teq2DQbnyAMYjv7JVgs4FSdp1CPamx9L",
+        "cryptoSuite": "ed25519-sha256",
+        "publicKeyMultibase": "zFixturePublicKeyMaterialForOfflineEvaluationOnly"
+      }
+    ],
+    "authentication": [
+      "did:oan:SKLG:Teq2DQbnyAMYjv7JVgs4FSdp1CPamx9L#key-1"
+    ],
+    "assertionMethod": [
+      "did:oan:SKLG:Teq2DQbnyAMYjv7JVgs4FSdp1CPamx9L#key-1"
+    ]
+  },
+  "credential": {
+    "issuer": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+    "credentialSubject": {
+      "id": "did:oan:SKLG:Teq2DQbnyAMYjv7JVgs4FSdp1CPamx9L",
+      "authorizedDomains": [
+        "technology.software_engineering"
+      ],
+      "resourceDid": "did:oan:SKLG:Teq2DQbnyAMYjv7JVgs4FSdp1CPamx9L",
+      "resourceType": "skill",
+      "didDocumentHash": "sha256:0d32e14e4d04b4cda7bbc8036df3464901c4e7d0b33fbb847e5f3973243654ea",
+      "metadataHash": "sha256:502901090d007f782b660422b6c5a0f998580dbf39a27f5e5f8f77db90f68113",
+      "packageHash": "sha256:674a72a0eef8cb7b82cc12d835e393e52de3b2077dae0e447826fd7af247c644",
+      "packageVersion": "1.0.0",
+      "hashAlgorithm": "sha256",
+      "lifecycleState": "active"
+    },
+    "proof": {
+      "type": "DataIntegrityProof",
+      "proofValue": "fixture-proof-value"
+    }
+  },
+  "resourceType": "skill",
+  "packageVersion": "1.0.0",
+  "hashAlgorithm": "sha256",
+  "didDocumentHash": "sha256:0d32e14e4d04b4cda7bbc8036df3464901c4e7d0b33fbb847e5f3973243654ea",
+  "metadataHash": "sha256:502901090d007f782b660422b6c5a0f998580dbf39a27f5e5f8f77db90f68113",
+  "packageHash": "sha256:674a72a0eef8cb7b82cc12d835e393e52de3b2077dae0e447826fd7af247c644",
+  "metadata": {
+    "resourceDid": "did:oan:SKLG:Teq2DQbnyAMYjv7JVgs4FSdp1CPamx9L",
+    "resourceType": "skill",
+    "subjectType": "skill",
+    "name": "Missing Package Proof Fixture",
+    "description": "Rejected because packageProof is absent.",
+    "capabilityTags": [
+      "software_testing"
+    ],
+    "authorizedDomains": [
+      "technology.software_engineering"
+    ],
+    "protocolBindings": [
+      {
+        "protocol": "https",
+        "endpoint": "https://fixture.openagenet.example/packages/missing-package-proof",
+        "id": "#protocol-1",
+        "serviceRef": "#service-1"
+      }
+    ],
+    "lifecycleState": "active",
+    "packageVersion": "1.0.0",
+    "packageHash": "sha256:674a72a0eef8cb7b82cc12d835e393e52de3b2077dae0e447826fd7af247c644",
+    "metadataHash": "sha256:502901090d007f782b660422b6c5a0f998580dbf39a27f5e5f8f77db90f68113",
+    "hashAlgorithm": "sha256"
+  },
+  "subjectControlProof": {
+    "challenge": {
+      "subjectDid": "did:oan:SKLG:Teq2DQbnyAMYjv7JVgs4FSdp1CPamx9L",
+      "didDocumentHash": "sha256:0d32e14e4d04b4cda7bbc8036df3464901c4e7d0b33fbb847e5f3973243654ea",
+      "purpose": "resource-registration"
+    },
+    "proof": {
+      "type": "DataIntegrityProof",
+      "proofPurpose": "authentication",
+      "proofValue": "fixture-subject-control-proof"
+    }
+  }
+}
