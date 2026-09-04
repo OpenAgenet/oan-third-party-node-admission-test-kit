@@ -1,7 +1,10 @@
 # OAN Third-party Node Admission Test Kit
 
-This repository provides the V1-alpha evaluation package for the OAN
-third-party Registrar and Discovery node admission test kit.
+This repository provides the V1-alpha evaluation package for the OpenAgenet (OAN)
+third-party Registrar and Discovery node admission test kit. OpenAgenet (OAN)
+is an open infrastructure project for the Internet of Agents (IoA), and this
+package checks whether admission-test rules for multi-node Registrar and
+Discovery participation can be executed reproducibly.
 
 The current evaluation target is the test kit itself. An independent testing
 service can run the package without deploying OAN nodes, connecting to a
@@ -13,6 +16,8 @@ Passing this package does not authorize any third-party node. It only shows
 that the test kit can execute the required technical rules, recognize positive
 and negative fixtures, redact sensitive evidence, and produce reproducible JSON
 and Markdown reports.
+
+Package name: `@openagenet/oan-third-party-node-admission-test-kit`.
 
 ## What This Package Contains
 
@@ -45,6 +50,8 @@ covers:
 - lifecycle-state checks;
 - public-format crypto samples;
 - fixed governance authorization snapshots;
+- `did:oan` DID document and resource-package consistency;
+- governance-aware admission constraints for Registrar and Discovery profiles;
 - provenance and no-secret fixture metadata;
 - report redaction, repeatability, and report structure checks;
 - 49 requirement checks, each with an explicit PASS/FAIL result.
