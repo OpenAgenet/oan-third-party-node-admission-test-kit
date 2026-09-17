@@ -158,6 +158,26 @@
       "expected": "expected/registrar-resource.subject-control-challenge-mismatch.expected.json"
     },
     {
+      "id": "fixture.registrar.rejects-missing-controller-authorization-proof",
+      "title": "Registrar fixture rejects external controller metadata without controller authorization proof",
+      "level": "mandatory",
+      "requirement": "External controllerDid authority must be backed by controllerAuthorizationProof",
+      "evaluator": "registrar.resource-submission",
+      "expectedOutcome": "invalid",
+      "input": "resources/registrar-resource.missing-controller-authorization-proof.json",
+      "expected": "expected/registrar-resource.missing-controller-authorization-proof.expected.json"
+    },
+    {
+      "id": "fixture.registrar.rejects-controller-authorization-mismatch",
+      "title": "Registrar fixture rejects controller authorization proof mismatched with DID metadata",
+      "level": "mandatory",
+      "requirement": "controllerAuthorizationProof must bind controllerDid, resource DID, hashes, Registrar DID, and verification method consistently",
+      "evaluator": "registrar.resource-submission",
+      "expectedOutcome": "invalid",
+      "input": "resources/registrar-resource.controller-authorization-mismatch.json",
+      "expected": "expected/registrar-resource.controller-authorization-mismatch.expected.json"
+    },
+    {
       "id": "fixture.registrar.rejects-incomplete-metadata",
       "title": "Registrar fixture rejects resource DID metadata missing required fields",
       "level": "mandatory",

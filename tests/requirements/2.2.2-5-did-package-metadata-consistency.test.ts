@@ -12,6 +12,8 @@ describe("2.2.2-5 did-package-metadata-consistency", () => {
     await expectFixtureCasesPass([
       "fixture.registrar.rejects-package-hash-mismatch",
       "fixture.registrar.rejects-subject-control-challenge-mismatch",
+      "fixture.registrar.rejects-missing-controller-authorization-proof",
+      "fixture.registrar.rejects-controller-authorization-mismatch",
     ]);
   });
 });

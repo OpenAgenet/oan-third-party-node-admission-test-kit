@@ -67,6 +67,8 @@ type ResourceFixture = {
         description?: string;
         capabilityTags?: string[];
       };
+      controllerDid?: string;
+      publisherDid?: string;
       packageInfo?: {
         packageHash?: string;
         metadataHash?: string;
@@ -102,6 +104,23 @@ type ResourceFixture = {
       subjectDid?: string;
       didDocumentHash?: string;
       purpose?: string;
+    };
+    proof?: unknown;
+  };
+  controllerAuthorizationProof?: {
+    challenge?: {
+      resourceDid?: string;
+      controllerDid?: string;
+      publisherDid?: string;
+      didDocumentHash?: string;
+      metadataHash?: string;
+      registrarDid?: string;
+      purpose?: string;
+      verificationMethod?: string;
+    };
+    controllerDidDocument?: {
+      id?: string;
+      verificationMethod?: { id?: string; controller?: string }[];
     };
     proof?: unknown;
   };
@@ -796,6 +815,28 @@ function validateResourceSubmissionPackage(input: ResourceFixture): string | und
   }
   if (challenge.purpose !== "resource-registration") {
     return "SUBJECT_CONTROL_CHALLENGE_MISMATCH";
+  }
+  const controllerDid = input.didDocument?.oanMetadata?.controllerDid;
+  if (controllerDid && controllerDid !== input.resourceId) {
+    const controllerProof = input.controllerAuthorizationProof;
+    const controllerChallenge = controllerProof?.challenge;
+    if (!controllerChallenge || !controllerProof?.controllerDidDocument || !controllerProof?.proof) {
+      return "CONTROLLER_AUTHORIZATION_PROOF_REQUIRED";
+    }
+    if (controllerChallenge.resourceDid !== input.resourceId
+      || controllerChallenge.controllerDid !== controllerDid
+      || controllerChallenge.didDocumentHash !== input.didDocumentHash
+      || controllerChallenge.metadataHash !== input.metadataHash
+      || controllerChallenge.registrarDid !== input.registrar?.nodeId
+      || controllerChallenge.purpose !== "resource-registration-controller-authorization"
+      || controllerProof.controllerDidDocument.id !== controllerDid) {
+      return "CONTROLLER_AUTHORIZATION_CHALLENGE_MISMATCH";
+    }
+    const method = controllerProof.controllerDidDocument.verificationMethod
+      ?.find((item) => item.id === controllerChallenge.verificationMethod);
+    if (!method || method.controller !== controllerDid) {
+      return "CONTROLLER_AUTHORIZATION_KEY_MISMATCH";
+    }
   }
   return undefined;
 }
