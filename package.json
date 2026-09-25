@@ -22,7 +22,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "vitest run tests/authorizedDomains.test.ts tests/config.test.ts tests/redact.test.ts tests/runnerReport.test.ts tests/requirementSelection.test.ts",
+    "test": "vitest run tests/authorizedDomains.test.ts tests/config.test.ts tests/isolationPreflight.test.ts tests/redact.test.ts tests/runnerReport.test.ts tests/requirementSelection.test.ts",
     "test:fixtures": "vitest run tests/fixture",
     "test:requirements": "tsx scripts/run-requirement-tests.ts",
     "fixture:evaluate": "tsx scripts/run-fixture-evaluation.ts",
@@ -31,7 +31,8 @@
     "fixture:generate-derived": "tsx scripts/generate-derived-fixtures.ts",
     "evaluation:check": "tsx scripts/run-evaluation-check.ts",
     "dev": "tsx src/cli/index.ts",
-    "self-check": "tsx src/cli/index.ts self-check"
+    "self-check": "tsx src/cli/index.ts self-check",
+    "isolation-preflight": "tsx src/cli/index.ts isolation-preflight"
   },
   "dependencies": {
     "commander": "^12.1.0",

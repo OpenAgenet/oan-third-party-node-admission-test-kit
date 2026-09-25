@@ -9,6 +9,8 @@ import { selectSelfCheckCases } from "../cases/selfCheck.js";
 import { runCases } from "../cases/runner.js";
 import { generateReport } from "../report/generate.js";
 import { writeReport } from "../report/writeReport.js";
+import { runIsolationPreflight } from "../isolation/preflight.js";
+import { writeIsolationPreflightReport } from "../isolation/writePreflightReport.js";
 
 const program = new Command();
 
@@ -29,6 +31,18 @@ program
     writeReport(options.out, report);
     console.log(`Wrote ${options.out}/report.json and ${options.out}/report.md`);
     process.exitCode = report.summary.outcome === "pass" ? 0 : 1;
+  });
+
+program
+  .command("isolation-preflight")
+  .description("Validate that a phase-five configuration is isolated from production.")
+  .requiredOption("-c, --config <path>", "Path to a phase-five isolation profile JSON file.")
+  .option("-o, --out <dir>", "Output report directory.", "reports/phase5-preflight")
+  .action((options: { config: string; out: string }) => {
+    const report = runIsolationPreflight(loadConfig(options.config));
+    writeIsolationPreflightReport(options.out, report);
+    console.log(`Wrote ${options.out}/preflight.json and ${options.out}/preflight.md`);
+    process.exitCode = report.outcome === "pass" ? 0 : 1;
   });
 
 for (const commandName of ["reference", "formal"] as const) {

@@ -41,6 +41,38 @@ export const nodeAdmissionConfigSchema = z.object({
       includeEvidence: z.boolean().default(true),
     })
     .default({}),
+  isolation: z
+    .object({
+      enabled: z.boolean().default(false),
+      environmentId: z.string().min(1).optional(),
+      credentialsSource: z.enum(["fixture", "isolated", "production"]).default("fixture"),
+      forbiddenHosts: z.array(z.string().min(1)).default([
+        "openagenet.xyz",
+        "mainnet",
+        "sui.io",
+      ]),
+      forbiddenPathTokens: z.array(z.string().min(1)).default([
+        "production",
+        "mainnet",
+        "publisher-prod",
+        "publisher_prod",
+        "upgrade-manager-prod",
+        "upgrade_manager_prod",
+      ]),
+      resources: z
+        .object({
+          database: z.string().min(1),
+          objectStorage: z.string().min(1),
+          messageQueue: z.string().min(1),
+          rpc: z.string().min(1),
+          bulletin: z.string().min(1),
+          upgradeManager: z.string().min(1),
+          publisherKey: z.string().min(1),
+          vcIssuerKey: z.string().min(1),
+        })
+        .optional(),
+    })
+    .default({}),
 });
 
 export type NodeAdmissionConfig = z.infer<typeof nodeAdmissionConfigSchema>;

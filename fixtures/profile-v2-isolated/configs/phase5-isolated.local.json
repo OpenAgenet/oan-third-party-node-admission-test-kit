@@ -1,0 +1,39 @@
+{
+  "profile": "self-check",
+  "subjectName": "Phase five isolated profile-v2 fixture",
+  "protocolVersion": "oan-resource-2026-profile-v2",
+  "resourceNamespace": "phase5-fixture",
+  "node": {
+    "id": "phase5-registrar",
+    "did": "did:oan:K7mQ9:7YpQm9Kx2VnRb6Ts3WfHa4Cd5Ej8LgNz",
+    "role": "registrar",
+    "baseUrl": "https://registrar.phase5.openagenet.example",
+    "endpoints": {
+      "health": "https://registrar.phase5.openagenet.example/health",
+      "registrar": "https://registrar.phase5.openagenet.example/api/registrar",
+      "rootBulletin": "https://bulletin.phase5.openagenet.example",
+      "trustIndexer": "https://indexer.phase5.openagenet.example"
+    },
+    "expectedAuthorizedDomains": ["*"],
+    "expectedLifecycleState": "active"
+  },
+  "execution": {
+    "allowNetwork": false,
+    "timeoutMs": 10000
+  },
+  "isolation": {
+    "enabled": true,
+    "environmentId": "phase5-2026-09",
+    "credentialsSource": "fixture",
+    "resources": {
+      "database": "fixture://phase5/database",
+      "objectStorage": "fixture://phase5/object-storage",
+      "messageQueue": "fixture://phase5/message-queue",
+      "rpc": "https://rpc.phase5.openagenet.example",
+      "bulletin": "fixture://phase5/bulletin",
+      "upgradeManager": "fixture://phase5/upgrade-manager",
+      "publisherKey": "fixture://phase5/publisher-key",
+      "vcIssuerKey": "fixture://phase5/vc-issuer-key"
+    }
+  }
+}
