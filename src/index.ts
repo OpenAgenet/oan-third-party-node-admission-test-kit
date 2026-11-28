@@ -14,4 +14,9 @@ export { loadFixturePackage, readFixtureJson } from "./fixtures/loadFixturePacka
 export { fixtureEvaluationCases } from "./fixtures/evaluateFixturePackage.js";
 export { generateReport } from "./report/generate.js";
 export { renderMarkdownReport } from "./report/markdown.js";
+export {
+  evaluateVcIssuerConformance,
+  type VcIssuerConformanceInput,
+  type VcIssuerConformanceResult,
+} from "./vcIssuer/conformance.js";
 

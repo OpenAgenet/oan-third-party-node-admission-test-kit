@@ -1,7 +1,7 @@
 {
   "name": "@openagenet/oan-third-party-node-admission-test-kit",
   "version": "1.0.0",
-  "description": "TypeScript CLI and library for OAN third-party Registrar and Discovery node admission self-checks.",
+  "description": "TypeScript CLI and library for OAN third-party Registrar, Discovery, and VC Issuer node admission self-checks.",
   "license": "AGPL-3.0-only",
   "type": "module",
   "bin": {
@@ -22,7 +22,8 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "vitest run tests/authorizedDomains.test.ts tests/config.test.ts tests/isolationPreflight.test.ts tests/redact.test.ts tests/runnerReport.test.ts tests/requirementSelection.test.ts",
+    "test": "vitest run tests/authorizedDomains.test.ts tests/config.test.ts tests/isolationPreflight.test.ts tests/redact.test.ts tests/runnerReport.test.ts tests/requirementSelection.test.ts tests/vcIssuerConformance.test.ts",
+    "test:step4:local": "node scripts/run-step4-local-gate.mjs",
     "test:fixtures": "vitest run tests/fixture",
     "test:requirements": "tsx scripts/run-requirement-tests.ts",
     "fixture:evaluate": "tsx scripts/run-fixture-evaluation.ts",

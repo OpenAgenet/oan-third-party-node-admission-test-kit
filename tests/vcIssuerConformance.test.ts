@@ -1,0 +1,150 @@
+// Copyright (c) 2026 China Academy of Information and Communications Technology
+//
+// Initial author: JINLIANG XU
+// Email: xujinliang@caict.ac.cn
+
+import { describe, expect, it } from "vitest";
+import { readFile } from "node:fs/promises";
+import { evaluateVcIssuerConformance, type VcIssuerConformanceInput } from "../src/vcIssuer/conformance.js";
+
+const base = (): VcIssuerConformanceInput => ({
+  authorizationCredential: {
+    id: "urn:oan:vc:issuer-authorization",
+    type: ["VerifiableCredential", "OANVCIssuerAuthorizationCredential"],
+    issuer: "did:oan:Abc12:123456789ABCDEFGHJKLMNPQRSTUVWXY",
+    "@context": ["https://www.w3.org/ns/credentials/v2", "https://www.openagenet.xyz/contexts/credentials/v1"],
+    issuanceDate: "2026-11-28T10:00:00Z",
+    proof: { type: "Ed25519Signature2020", proofValue: "zTest" },
+    credentialSchema: {
+      id: "https://www.openagenet.xyz/schemas/infrastructure-admission/vc-issuer-authorization-credential-v1",
+      type: "JsonSchema2020",
+    },
+    credentialStatus: {
+      id: "https://root.example/v1/credentials/status",
+      type: "OANChainGovernanceBackedAuthorizationStatus2026",
+      credentialId: "urn:oan:vc:issuer-authorization",
+      subjectDid: "did:oan:Def34:23456789ABCDEFGHJKLMNPQRSTUVWXYZ",
+      issuerDid: "did:oan:Abc12:123456789ABCDEFGHJKLMNPQRSTUVWXY",
+    },
+    credentialSubject: {
+      id: "did:oan:Def34:23456789ABCDEFGHJKLMNPQRSTUVWXYZ",
+      role: "vc_issuer",
+      subjectType: "infrastructure_node",
+      resourceType: "vc_issuer_node",
+      endpoint: "https://issuer.example/",
+      authorizedDomains: [],
+      didDocumentHash: `sha256:${"c".repeat(64)}`,
+      authorizedCredentialTypes: ["OANAuditResultCredential", "OANQualificationCredential"],
+      credentialStatusEndpoint: "https://issuer.example/credentials/status",
+      governancePolicyHash: `sha256:${"a".repeat(64)}`,
+    },
+  },
+  grant: {
+    role: "vc_issuer",
+    authorizedCredentialTypes: ["OANAuditResultCredential", "OANQualificationCredential"],
+    credentialStatusEndpoint: "https://issuer.example/credentials/status",
+    allowedOperations: ["vc-issuer.credentials.issue"],
+  },
+  requestedCredentialTypes: ["OANAuditResultCredential", "OANQualificationCredential"],
+  attemptedOperation: "vc-issuer.credentials.issue",
+  admissionActive: true,
+});
+
+describe("VC Issuer admission conformance", () => {
+  it("accepts an exact governance-bound issuer scope", () => {
+    expect(evaluateVcIssuerConformance(base())).toMatchObject({ conformant: true, reasonCodes: [] });
+    const subset = base();
+    subset.requestedCredentialTypes = ["OANQualificationCredential"];
+    expect(evaluateVcIssuerConformance(subset)).toMatchObject({ conformant: true, reasonCodes: [] });
+  });
+
+  it("rejects self-reported expansion and missing status endpoints", () => {
+    const expanded = base();
+    expanded.requestedCredentialTypes.push("OANResourceRegistrationCredential");
+    expect(evaluateVcIssuerConformance(expanded).reasonCodes).toContain("vc_issuer_scope_escalation");
+    const missing = base();
+    delete (missing.grant as { credentialStatusEndpoint?: string }).credentialStatusEndpoint;
+    expect(evaluateVcIssuerConformance(missing).reasonCodes).toContain("vc_issuer_status_endpoint_invalid");
+    const duplicate = base();
+    duplicate.grant.authorizedCredentialTypes = ["OANAuditResultCredential", "OANAuditResultCredential"];
+    expect(evaluateVcIssuerConformance(duplicate).reasonCodes).toContain("vc_issuer_scope_invalid");
+    const noncanonical = base();
+    noncanonical.grant.credentialStatusEndpoint = "https://ISSUER.example/credentials/status";
+    expect(evaluateVcIssuerConformance(noncanonical).reasonCodes).toContain("vc_issuer_status_endpoint_invalid");
+  });
+
+  it("rejects role-confused grants and non-issuer operations", () => {
+    const confused = base();
+    confused.grant.allowedOperations = ["root.resources.verify-and-publish"];
+    confused.attemptedOperation = "root.resources.verify-and-publish";
+    expect(evaluateVcIssuerConformance(confused).reasonCodes).toEqual(expect.arrayContaining([
+      "vc_issuer_grant_role_confusion", "vc_issuer_operation_forbidden",
+    ]));
+    const registrarGrant = base();
+    registrarGrant.grant.role = "registrar";
+    expect(evaluateVcIssuerConformance(registrarGrant).reasonCodes).toContain("vc_issuer_role_invalid");
+    const wrongCredentialRole = base();
+    (wrongCredentialRole.authorizationCredential.credentialSubject as { role: string }).role = "discovery";
+    expect(evaluateVcIssuerConformance(wrongCredentialRole).reasonCodes).toContain("vc_issuer_role_invalid");
+  });
+
+  it("stops new signing when offline while evaluating an active historical VC independently", () => {
+    const offline = base();
+    offline.admissionActive = false;
+    offline.historicalCredential = {
+      issuedBeforeAdmissionLoss: true, status: "active", signatureValid: true,
+    };
+    expect(evaluateVcIssuerConformance(offline)).toMatchObject({
+      conformant: false,
+      reasonCodes: ["vc_issuer_admission_inactive"],
+      historicalCredentialValid: true,
+    });
+  });
+
+  it("rejects a missing governance binding and an invalid historical credential independently", () => {
+    const input = base();
+    delete (input.authorizationCredential.credentialSubject as { governancePolicyHash?: string })
+      .governancePolicyHash;
+    input.historicalCredential = {
+      issuedBeforeAdmissionLoss: true, status: "revoked", signatureValid: true,
+    };
+    expect(evaluateVcIssuerConformance(input)).toMatchObject({
+      conformant: false,
+      reasonCodes: ["vc_issuer_governance_binding_invalid"],
+      historicalCredentialValid: false,
+    });
+    const wrongStatusBinding = base();
+    (wrongStatusBinding.authorizationCredential.credentialStatus as { subjectDid: string }).subjectDid =
+      "did:oan:Ghi56:3456789ABCDEFGHJKLMNPQRSTUVWXYZ1";
+    expect(evaluateVcIssuerConformance(wrongStatusBinding).reasonCodes)
+      .toContain("vc_issuer_credential_status_invalid");
+    const wrongSchema = base();
+    (wrongSchema.authorizationCredential.credentialSchema as { type: string }).type = "OtherSchema";
+    expect(evaluateVcIssuerConformance(wrongSchema).reasonCodes).toContain("vc_issuer_schema_invalid");
+    for (const status of ["suspended", "expired", "unknown"] as const) {
+      const historical = base();
+      historical.historicalCredential = {
+        issuedBeforeAdmissionLoss: true, status, signatureValid: true,
+      };
+      expect(evaluateVcIssuerConformance(historical).historicalCredentialValid).toBe(false);
+    }
+    const invalidSignature = base();
+    invalidSignature.historicalCredential = {
+      issuedBeforeAdmissionLoss: true, status: "active", signatureValid: false,
+    };
+    expect(evaluateVcIssuerConformance(invalidSignature).historicalCredentialValid).toBe(false);
+  });
+
+  it("executes the published positive and escalation fixtures", async () => {
+    const load = async (name: string): Promise<VcIssuerConformanceInput> => JSON.parse(await readFile(
+      new URL(`../fixtures/v1-alpha/vc-issuer/${name}`, import.meta.url), "utf8",
+    )) as VcIssuerConformanceInput;
+    expect(evaluateVcIssuerConformance(await load("valid-governance-bound.json"))).toMatchObject({
+      conformant: true, reasonCodes: [],
+    });
+    expect(evaluateVcIssuerConformance(await load("reject-scope-escalation.json"))).toMatchObject({
+      conformant: false,
+      reasonCodes: ["vc_issuer_scope_escalation"],
+    });
+  });
+});

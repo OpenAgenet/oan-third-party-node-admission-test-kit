@@ -1,0 +1,42 @@
+{
+  "authorizationCredential": {
+    "id": "urn:oan:vc:issuer-authorization",
+    "type": ["VerifiableCredential", "OANVCIssuerAuthorizationCredential"],
+    "issuer": "did:oan:Abc12:123456789ABCDEFGHJKLMNPQRSTUVWXY",
+    "@context": ["https://www.w3.org/ns/credentials/v2", "https://www.openagenet.xyz/contexts/credentials/v1"],
+    "issuanceDate": "2026-11-28T10:00:00Z",
+    "proof": { "type": "Ed25519Signature2020", "proofValue": "zTest" },
+    "credentialSchema": {
+      "id": "https://www.openagenet.xyz/schemas/infrastructure-admission/vc-issuer-authorization-credential-v1",
+      "type": "JsonSchema2020"
+    },
+    "credentialStatus": {
+      "id": "https://root.example/v1/credentials/status",
+      "type": "OANChainGovernanceBackedAuthorizationStatus2026",
+      "credentialId": "urn:oan:vc:issuer-authorization",
+      "subjectDid": "did:oan:Def34:23456789ABCDEFGHJKLMNPQRSTUVWXYZ",
+      "issuerDid": "did:oan:Abc12:123456789ABCDEFGHJKLMNPQRSTUVWXY"
+    },
+    "credentialSubject": {
+      "id": "did:oan:Def34:23456789ABCDEFGHJKLMNPQRSTUVWXYZ",
+      "role": "vc_issuer",
+      "subjectType": "infrastructure_node",
+      "resourceType": "vc_issuer_node",
+      "endpoint": "https://issuer.example/",
+      "authorizedDomains": [],
+      "didDocumentHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "authorizedCredentialTypes": ["OANAuditResultCredential"],
+      "credentialStatusEndpoint": "https://issuer.example/credentials/status",
+      "governancePolicyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "grant": {
+    "role": "vc_issuer",
+    "authorizedCredentialTypes": ["OANAuditResultCredential"],
+    "credentialStatusEndpoint": "https://issuer.example/credentials/status",
+    "allowedOperations": ["vc-issuer.credentials.issue"]
+  },
+  "requestedCredentialTypes": ["OANAuditResultCredential", "OANResourceRegistrationCredential"],
+  "attemptedOperation": "vc-issuer.credentials.issue",
+  "admissionActive": true
+}
