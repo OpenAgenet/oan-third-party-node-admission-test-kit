@@ -32,9 +32,21 @@
   },
   "grant": {
     "role": "vc_issuer",
+    "subjectDid": "did:oan:Def34:23456789ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "rootDid": "did:oan:Abc12:123456789ABCDEFGHJKLMNPQRSTUVWXY",
+    "endpoint": "https://issuer.example/",
+    "authorizedDomains": [],
     "authorizedCredentialTypes": ["OANAuditResultCredential", "OANQualificationCredential"],
     "credentialStatusEndpoint": "https://issuer.example/credentials/status",
     "allowedOperations": ["vc-issuer.credentials.issue"]
+  },
+  "trustedGovernancePolicyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "verifiedEvidence": {
+    "authorizationCredentialSignatureValid": true,
+    "grantSignatureValid": true,
+    "presentationVerified": true,
+    "credentialStatusActive": true,
+    "governanceCurrent": true
   },
   "requestedCredentialTypes": ["OANAuditResultCredential", "OANQualificationCredential"],
   "attemptedOperation": "vc-issuer.credentials.issue",

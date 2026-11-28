@@ -24,6 +24,13 @@ const gates = [
   ["oan-identity-runtime", npm, ["run", "typecheck"]],
   ["oan-identity-runtime", npm, ["run", "build"]],
   ["oan-identity-runtime", npm, ["test"]],
+  ["oan-identity-gateway", cargo, ["test", "--lib", "--bins"]],
+  ["oan-identity-gateway", cargo, ["test", "--test", "boundary", "--test", "outbound_presentation", "--test", "windows_pipe"]],
+  ["oan-identity-sidecar", cargo, ["test", "--lib", "--bins"]],
+  ["oan-identity-sidecar", cargo, ["test", "--test", "boundary", "--test", "outbound_presentation", "--test", "windows_pipe"]],
+  ["oan-trust-indexer", cargo, ["test", "--workspace"]],
+  ["oan-agent-e2e-demos", npm, ["run", "typecheck"]],
+  ["oan-agent-e2e-demos", npm, ["test"]],
   ["oan-third-party-node-admission-test-kit", npm, ["run", "build"]],
   ["oan-third-party-node-admission-test-kit", npm, ["test"]],
 ];

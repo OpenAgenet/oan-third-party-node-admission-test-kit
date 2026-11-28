@@ -41,9 +41,21 @@ const base = (): VcIssuerConformanceInput => ({
   },
   grant: {
     role: "vc_issuer",
+    subjectDid: "did:oan:Def34:23456789ABCDEFGHJKLMNPQRSTUVWXYZ",
+    rootDid: "did:oan:Abc12:123456789ABCDEFGHJKLMNPQRSTUVWXY",
+    endpoint: "https://issuer.example/",
+    authorizedDomains: [],
     authorizedCredentialTypes: ["OANAuditResultCredential", "OANQualificationCredential"],
     credentialStatusEndpoint: "https://issuer.example/credentials/status",
     allowedOperations: ["vc-issuer.credentials.issue"],
+  },
+  trustedGovernancePolicyHash: `sha256:${"a".repeat(64)}`,
+  verifiedEvidence: {
+    authorizationCredentialSignatureValid: true,
+    grantSignatureValid: true,
+    presentationVerified: true,
+    credentialStatusActive: true,
+    governanceCurrent: true,
   },
   requestedCredentialTypes: ["OANAuditResultCredential", "OANQualificationCredential"],
   attemptedOperation: "vc-issuer.credentials.issue",
@@ -68,6 +80,9 @@ describe("VC Issuer admission conformance", () => {
     const duplicate = base();
     duplicate.grant.authorizedCredentialTypes = ["OANAuditResultCredential", "OANAuditResultCredential"];
     expect(evaluateVcIssuerConformance(duplicate).reasonCodes).toContain("vc_issuer_scope_invalid");
+    const unsorted = base();
+    unsorted.grant.authorizedCredentialTypes = ["OANQualificationCredential", "OANAuditResultCredential"];
+    expect(evaluateVcIssuerConformance(unsorted).reasonCodes).toContain("vc_issuer_scope_invalid");
     const noncanonical = base();
     noncanonical.grant.credentialStatusEndpoint = "https://ISSUER.example/credentials/status";
     expect(evaluateVcIssuerConformance(noncanonical).reasonCodes).toContain("vc_issuer_status_endpoint_invalid");
@@ -86,6 +101,10 @@ describe("VC Issuer admission conformance", () => {
     const wrongCredentialRole = base();
     (wrongCredentialRole.authorizationCredential.credentialSubject as { role: string }).role = "discovery";
     expect(evaluateVcIssuerConformance(wrongCredentialRole).reasonCodes).toContain("vc_issuer_role_invalid");
+    const crossSubject = base();
+    crossSubject.grant.subjectDid = "did:oan:Ghi56:3456789ABCDEFGHJKLMNPQRSTUVWXYZ1";
+    expect(evaluateVcIssuerConformance(crossSubject).reasonCodes)
+      .toContain("vc_issuer_grant_binding_invalid");
   });
 
   it("stops new signing when offline while evaluating an active historical VC independently", () => {
@@ -133,6 +152,31 @@ describe("VC Issuer admission conformance", () => {
       issuedBeforeAdmissionLoss: true, status: "active", signatureValid: false,
     };
     expect(evaluateVcIssuerConformance(invalidSignature).historicalCredentialValid).toBe(false);
+    const wrongGovernanceProjection = base();
+    wrongGovernanceProjection.trustedGovernancePolicyHash = `sha256:${"d".repeat(64)}`;
+    expect(evaluateVcIssuerConformance(wrongGovernanceProjection).reasonCodes)
+      .toContain("vc_issuer_governance_binding_invalid");
+  });
+
+  it("requires independently verified credential, grant, presentation, status, and governance evidence", () => {
+    const cases = [
+      ["authorizationCredentialSignatureValid", "vc_issuer_credential_proof_invalid"],
+      ["grantSignatureValid", "vc_issuer_grant_proof_invalid"],
+      ["presentationVerified", "vc_issuer_presentation_invalid"],
+      ["credentialStatusActive", "vc_issuer_status_invalid"],
+      ["governanceCurrent", "vc_issuer_governance_stale"],
+    ] as const;
+    for (const [field, reason] of cases) {
+      const input = base();
+      input.verifiedEvidence[field] = false;
+      expect(evaluateVcIssuerConformance(input).reasonCodes).toContain(reason);
+    }
+    const missing = base() as VcIssuerConformanceInput & { verifiedEvidence?: unknown };
+    delete missing.verifiedEvidence;
+    expect(() => evaluateVcIssuerConformance(missing as VcIssuerConformanceInput)).not.toThrow();
+    expect(evaluateVcIssuerConformance(missing as VcIssuerConformanceInput).reasonCodes).toEqual(
+      expect.arrayContaining(cases.map(([, reason]) => reason)),
+    );
   });
 
   it("executes the published positive and escalation fixtures", async () => {

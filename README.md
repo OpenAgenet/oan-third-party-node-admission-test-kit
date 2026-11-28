@@ -1,8 +1,10 @@
 # OAN Third-party Node Admission Test Kit
 
-In addition to the existing Registrar and Discovery checks, the kit includes a black-box VC Issuer conformance evaluator. It verifies the dedicated role, governance-bound `authorizedCredentialTypes`, HTTPS status endpoint, operation isolation, offline admission behavior, and the independent validity of historical credentials. Fixed positive and negative inputs are published under `fixtures/v1-alpha/vc-issuer/`.
+In addition to the existing Registrar and Discovery checks, the kit includes a black-box VC Issuer conformance evaluator. It verifies the dedicated role, governance-bound `authorizedCredentialTypes`, HTTPS status endpoint, subject and endpoint binding, operation isolation, offline admission behavior, and the independent validity of historical credentials. Its `verifiedEvidence` fields must come from the trusted VP, credential, grant, status, and governance verifiers in the test harness; values reported by the node under test are not acceptable evidence. Fixed positive and negative inputs are published under `fixtures/v1-alpha/vc-issuer/`.
 
-Run `npm run test:step4:local` from an OAN sibling-repository workspace to execute the deterministic Rust, TypeScript, Runtime, Root, Registrar, Discovery, and third-party admission gates. Live PostgreSQL multi-replica, capacity, rolling-upgrade, and production canary gates remain environment-owned and are not represented as local successes.
+Run `npm run test:step4:local` from an OAN sibling-repository workspace to execute the deterministic Rust, TypeScript, Runtime, Gateway, Sidecar, Root, Registrar, Discovery, Trust Indexer, end-to-end demo, and third-party admission gates. Live PostgreSQL multi-replica, capacity, rolling-upgrade, and production canary gates remain environment-owned and are not represented as local successes.
+
+Gateway and Sidecar lab cases that require the separate `oan-agent-integration-lab` fixture repository remain part of the environment integration gate; the local gate runs their self-contained library, boundary, outbound-presentation, and IPC tests explicitly.
 
 This repository provides the V1-alpha evaluation package for the OpenAgenet (OAN)
 third-party Registrar and Discovery node admission test kit. OpenAgenet (OAN)
