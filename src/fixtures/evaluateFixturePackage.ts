@@ -18,6 +18,11 @@ import { readFixtureJson } from "./loadFixturePackage.js";
 
 const domains = new AuthorizedDomainSet();
 const OAN_RESOURCE_PROTOCOL_VERSION = "oan-resource-2026";
+const CREDENTIAL_CONTEXT = [
+  "https://www.w3.org/ns/credentials/v2",
+  "https://www.openagenet.xyz/ns/credentials",
+] as const;
+const RESOURCE_REGISTRATION_SCHEMA = "https://www.openagenet.xyz/schemas/credentials/OANResourceRegistrationCredential.json";
 const DID_OAN_PATTERN = /^did:oan:[A-Z0-9]{4}:[1-9A-HJ-NP-Za-km-z]{32}$/;
 const RESOURCE_TYPE_BY_SUBJECT_CODE: Record<string, string> = {
   AG: "agent_service",
@@ -83,8 +88,31 @@ type ResourceFixture = {
     expectedAuthorizedDomains?: string[];
   };
   credential?: {
+    "@context"?: string[];
+    id?: string;
+    type?: string[];
     issuer?: string;
-    proof?: unknown;
+    validFrom?: string;
+    credentialSchema?: {
+      id?: string;
+      type?: string;
+    };
+    credentialStatus?: {
+      id?: string;
+      type?: string;
+      credentialId?: string;
+      subjectDid?: string;
+      issuerDid?: string;
+    };
+    proof?: {
+      "@context"?: string[];
+      type?: string;
+      cryptosuite?: string;
+      created?: string;
+      verificationMethod?: string;
+      proofPurpose?: string;
+      proofValue?: string;
+    };
     credentialSubject?: {
       id?: string;
       resourceDid?: string;
@@ -425,6 +453,10 @@ function evaluateRegistrarResource(fixturePackage: LoadedFixturePackage, inputPa
   if (packageValidation) {
     return invalid(packageValidation, input.expectedReasonCode);
   }
+  const credentialProfileValidation = validateCurrentResourceCredential(input);
+  if (credentialProfileValidation) {
+    return invalid(credentialProfileValidation, input.expectedReasonCode);
+  }
 
   return { outcome: "valid", reasonCode: "RESOURCE_ACCEPTED" };
 }
@@ -547,6 +579,10 @@ function evaluateCredentialPackage(fixturePackage: LoadedFixturePackage, inputPa
   }
   if (!input.credential?.proof || !input.packageProof) {
     return invalid("RESOURCE_PROOF_INCOMPLETE", input.expectedReasonCode);
+  }
+  const credentialProfileValidation = validateCurrentResourceCredential(input);
+  if (credentialProfileValidation) {
+    return invalid(credentialProfileValidation, input.expectedReasonCode);
   }
   const credentialValidation = validateResourceCredentialBinding(input);
   if (credentialValidation) {
@@ -872,6 +908,47 @@ function validateResourceCredentialBinding(input: ResourceFixture): string | und
     return "CREDENTIAL_LIFECYCLE_MISMATCH";
   }
   return undefined;
+}
+
+function validateCurrentResourceCredential(input: ResourceFixture): string | undefined {
+  const credential = input.credential;
+  const proof = credential?.proof;
+  if (!credential
+    || !sameStringArray(credential["@context"] ?? [], CREDENTIAL_CONTEXT)
+    || !credential.id?.trim()
+    || !credential.type?.includes("VerifiableCredential")
+    || !credential.type.includes("OANResourceRegistrationCredential")
+    || !credential.validFrom
+    || Number.isNaN(Date.parse(credential.validFrom))) {
+    return "CREDENTIAL_PROFILE_INVALID";
+  }
+  if (credential.credentialSchema?.type !== "JsonSchema"
+    || credential.credentialSchema.id !== RESOURCE_REGISTRATION_SCHEMA) {
+    return "CREDENTIAL_SCHEMA_INVALID";
+  }
+  if (credential.credentialStatus?.type !== "OANCredentialStatus"
+    || credential.credentialStatus.credentialId !== credential.id
+    || credential.credentialStatus.subjectDid !== credential.credentialSubject?.id
+    || credential.credentialStatus.issuerDid !== credential.issuer
+    || !credential.credentialStatus.id?.trim()) {
+    return "CREDENTIAL_STATUS_INVALID";
+  }
+  if (!proof
+    || !sameStringArray(proof["@context"] ?? [], CREDENTIAL_CONTEXT)
+    || proof.type !== "DataIntegrityProof"
+    || proof.cryptosuite !== "eddsa-jcs-2022"
+    || !proof.created
+    || Number.isNaN(Date.parse(proof.created))
+    || proof.proofPurpose !== "assertionMethod"
+    || !proof.verificationMethod?.endsWith("#key-multikey")
+    || !proof.proofValue?.trim()) {
+    return "CREDENTIAL_PROOF_PROFILE_INVALID";
+  }
+  return undefined;
+}
+
+function sameStringArray(actual: readonly string[], expected: readonly string[]): boolean {
+  return actual.length === expected.length && actual.every((value, index) => value === expected[index]);
 }
 
 function isHashReference(value: string | undefined, algorithm: string): boolean {

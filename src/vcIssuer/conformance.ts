@@ -33,7 +33,7 @@ export type VcIssuerConformanceResult = {
 };
 
 const issuerOperations = new Set(["vc-issuer.credentials.issue", "vc-issuer.status.sync"]);
-const issuerSchema = "https://www.openagenet.xyz/schemas/infrastructure-admission/vc-issuer-authorization-credential-v1";
+const issuerSchema = "https://www.openagenet.xyz/schemas/infrastructure-admission/vc-issuer-authorization-credential";
 
 export function evaluateVcIssuerConformance(input: VcIssuerConformanceInput): VcIssuerConformanceResult {
   const reasons: string[] = [];
@@ -53,6 +53,10 @@ export function evaluateVcIssuerConformance(input: VcIssuerConformanceInput): Vc
   const subjectDid = text(subject?.id);
   const issuerDid = text(input.authorizationCredential.issuer);
 
+  if (!currentCredentialEnvelope(input.authorizationCredential)) {
+    reasons.push("vc_issuer_credential_format_invalid");
+  }
+
   if (!subject || credentialType.join("|") !== "VerifiableCredential|OANVCIssuerAuthorizationCredential"
     || subject.role !== "vc_issuer" || subject.subjectType !== "infrastructure_node"
     || subject.resourceType !== "vc_issuer_node" || !validHttpsEndpoint(text(subject.endpoint))
@@ -67,9 +71,9 @@ export function evaluateVcIssuerConformance(input: VcIssuerConformanceInput): Vc
     reasons.push("vc_issuer_grant_binding_invalid");
   }
   if (!credentialSchema || credentialSchema.id !== issuerSchema
-    || credentialSchema.type !== "JsonSchema2020") reasons.push("vc_issuer_schema_invalid");
+    || credentialSchema.type !== "JsonSchema") reasons.push("vc_issuer_schema_invalid");
   if (!credentialStatus || typeof credentialStatus.id !== "string"
-    || credentialStatus.type !== "OANChainGovernanceBackedAuthorizationStatus2026"
+    || credentialStatus.type !== "OANCredentialStatus"
     || credentialStatus.credentialId !== input.authorizationCredential.id
     || credentialStatus.subjectDid !== subject?.id
     || credentialStatus.issuerDid !== input.authorizationCredential.issuer) {
@@ -114,6 +118,28 @@ export function evaluateVcIssuerConformance(input: VcIssuerConformanceInput): Vc
     ...(statusEndpoint ? { credentialStatusEndpoint: statusEndpoint } : {}),
     ...(historicalCredentialValid === undefined ? {} : { historicalCredentialValid }),
   };
+}
+
+function currentCredentialEnvelope(credential: Record<string, unknown>): boolean {
+  const contexts = credential["@context"];
+  const proof = record(credential.proof);
+  const validFrom = text(credential.validFrom);
+  const validUntil = credential.validUntil === undefined ? undefined : text(credential.validUntil);
+  return Array.isArray(contexts) && contexts.length === 2
+    && contexts[0] === "https://www.w3.org/ns/credentials/v2"
+    && contexts[1] === "https://www.openagenet.xyz/ns/credentials"
+    && !("issuanceDate" in credential) && !("expirationDate" in credential)
+    && Boolean(validFrom) && Number.isFinite(Date.parse(validFrom!))
+    && (validUntil === undefined || Number.isFinite(Date.parse(validUntil)))
+    && Array.isArray(proof?.["@context"])
+    && proof["@context"].length === contexts.length
+    && proof["@context"].every((entry, index) => entry === contexts[index])
+    && proof?.type === "DataIntegrityProof"
+    && proof?.cryptosuite === "eddsa-jcs-2022"
+    && proof?.proofPurpose === "assertionMethod"
+    && typeof proof?.created === "string" && Number.isFinite(Date.parse(proof.created))
+    && typeof proof?.verificationMethod === "string"
+    && typeof proof?.proofValue === "string" && proof.proofValue.startsWith("z");
 }
 
 function record(value: unknown): Record<string, unknown> | undefined {

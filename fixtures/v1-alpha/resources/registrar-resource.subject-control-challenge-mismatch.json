@@ -11,14 +11,10 @@
     "id": "did:oan:SKLG:7HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
     "verificationMethod": [
       {
-        "id": "did:oan:SKLG:7HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-1",
-        "type": "JsonWebKey2020",
+        "id": "did:oan:SKLG:7HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-multikey",
+        "type": "Multikey",
         "controller": "did:oan:SKLG:7HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
-        "publicKeyJwk": {
-          "kty": "OKP",
-          "crv": "Ed25519",
-          "x": "fixture-public-key"
-        }
+        "publicKeyMultibase": "z6MkrJVnaZkeFzdQy3szsHvfC4rmvDCh9AxMSqPTbTsNKG7S"
       }
     ],
     "service": [
@@ -61,18 +57,35 @@
       "https://www.w3.org/ns/did/v1"
     ],
     "authentication": [
-      "did:oan:SKLG:7HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-1"
+      "did:oan:SKLG:7HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-multikey"
     ],
     "assertionMethod": [
-      "did:oan:SKLG:7HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-1"
+      "did:oan:SKLG:7HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-multikey"
     ]
   },
   "credential": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://www.openagenet.xyz/ns/credentials"
+    ],
+    "id": "urn:oan:vc:fixture-resource-registration",
     "type": [
       "VerifiableCredential",
       "OANResourceRegistrationCredential"
     ],
     "issuer": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+    "validFrom": "2026-11-29T00:00:00Z",
+    "credentialSchema": {
+      "id": "https://www.openagenet.xyz/schemas/credentials/OANResourceRegistrationCredential.json",
+      "type": "JsonSchema"
+    },
+    "credentialStatus": {
+      "id": "https://fixture.openagenet.example/v1/credentials/status",
+      "type": "OANCredentialStatus",
+      "credentialId": "urn:oan:vc:fixture-resource-registration",
+      "subjectDid": "did:oan:SKLG:7HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+      "issuerDid": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu"
+    },
     "credentialSubject": {
       "id": "did:oan:SKLG:7HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
       "authorizedDomains": [
@@ -88,10 +101,15 @@
       "lifecycleState": "active"
     },
     "proof": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://www.openagenet.xyz/ns/credentials"
+      ],
       "type": "DataIntegrityProof",
       "cryptosuite": "eddsa-jcs-2022",
+      "created": "2026-11-29T00:00:00Z",
+      "verificationMethod": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-multikey",
       "proofPurpose": "assertionMethod",
-      "verificationMethod": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-1",
       "proofValue": "fixture-proof-value"
     }
   },

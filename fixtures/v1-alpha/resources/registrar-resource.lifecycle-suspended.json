@@ -42,22 +42,42 @@
     ],
     "verificationMethod": [
       {
-        "id": "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny#key-1",
-        "type": "Ed25519VerificationKey2020",
+        "id": "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny#key-multikey",
+        "type": "Multikey",
         "controller": "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny",
-        "cryptoSuite": "ed25519-sha256",
-        "publicKeyMultibase": "zFixturePublicKeyMaterialForOfflineEvaluationOnly"
+        "publicKeyMultibase": "z6MkrJVnaZkeFzdQy3szsHvfC4rmvDCh9AxMSqPTbTsNKG7S"
       }
     ],
     "authentication": [
-      "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny#key-1"
+      "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny#key-multikey"
     ],
     "assertionMethod": [
-      "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny#key-1"
+      "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny#key-multikey"
     ]
   },
   "credential": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://www.openagenet.xyz/ns/credentials"
+    ],
+    "id": "urn:oan:vc:fixture-resource-registration",
+    "type": [
+      "VerifiableCredential",
+      "OANResourceRegistrationCredential"
+    ],
     "issuer": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu",
+    "validFrom": "2026-11-29T00:00:00Z",
+    "credentialSchema": {
+      "id": "https://www.openagenet.xyz/schemas/credentials/OANResourceRegistrationCredential.json",
+      "type": "JsonSchema"
+    },
+    "credentialStatus": {
+      "id": "https://fixture.openagenet.example/v1/credentials/status",
+      "type": "OANCredentialStatus",
+      "credentialId": "urn:oan:vc:fixture-resource-registration",
+      "subjectDid": "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny",
+      "issuerDid": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu"
+    },
     "credentialSubject": {
       "id": "did:oan:SKLG:6HUfr3ERcozBNZkw8KWht5GTeq2DQbny",
       "authorizedDomains": [
@@ -73,7 +93,15 @@
       "lifecycleState": "suspended"
     },
     "proof": {
+      "@context": [
+        "https://www.w3.org/ns/credentials/v2",
+        "https://www.openagenet.xyz/ns/credentials"
+      ],
       "type": "DataIntegrityProof",
+      "cryptosuite": "eddsa-jcs-2022",
+      "created": "2026-11-29T00:00:00Z",
+      "verificationMethod": "did:oan:INRG:6HkPq7Vm3RdT9Ya2WcX8Ns4Bf6GjLeZu#key-multikey",
+      "proofPurpose": "assertionMethod",
       "proofValue": "fixture-proof-value"
     }
   },

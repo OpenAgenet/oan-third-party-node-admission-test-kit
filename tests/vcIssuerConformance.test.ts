@@ -12,16 +12,16 @@ const base = (): VcIssuerConformanceInput => ({
     id: "urn:oan:vc:issuer-authorization",
     type: ["VerifiableCredential", "OANVCIssuerAuthorizationCredential"],
     issuer: "did:oan:Abc12:123456789ABCDEFGHJKLMNPQRSTUVWXY",
-    "@context": ["https://www.w3.org/ns/credentials/v2", "https://www.openagenet.xyz/contexts/credentials/v1"],
-    issuanceDate: "2026-11-28T10:00:00Z",
-    proof: { type: "Ed25519Signature2020", proofValue: "zTest" },
+    "@context": ["https://www.w3.org/ns/credentials/v2", "https://www.openagenet.xyz/ns/credentials"],
+    validFrom: "2026-11-28T10:00:00Z",
+    proof: { "@context": ["https://www.w3.org/ns/credentials/v2", "https://www.openagenet.xyz/ns/credentials"], type: "DataIntegrityProof", cryptosuite: "eddsa-jcs-2022", created: "2026-11-28T10:00:00Z", verificationMethod: "did:oan:Abc12:123456789ABCDEFGHJKLMNPQRSTUVWXY#key-1", proofPurpose: "assertionMethod", proofValue: "zTest" },
     credentialSchema: {
-      id: "https://www.openagenet.xyz/schemas/infrastructure-admission/vc-issuer-authorization-credential-v1",
-      type: "JsonSchema2020",
+      id: "https://www.openagenet.xyz/schemas/infrastructure-admission/vc-issuer-authorization-credential",
+      type: "JsonSchema",
     },
     credentialStatus: {
       id: "https://root.example/v1/credentials/status",
-      type: "OANChainGovernanceBackedAuthorizationStatus2026",
+      type: "OANCredentialStatus",
       credentialId: "urn:oan:vc:issuer-authorization",
       subjectDid: "did:oan:Def34:23456789ABCDEFGHJKLMNPQRSTUVWXYZ",
       issuerDid: "did:oan:Abc12:123456789ABCDEFGHJKLMNPQRSTUVWXY",
@@ -68,6 +68,21 @@ describe("VC Issuer admission conformance", () => {
     const subset = base();
     subset.requestedCredentialTypes = ["OANQualificationCredential"];
     expect(evaluateVcIssuerConformance(subset)).toMatchObject({ conformant: true, reasonCodes: [] });
+  });
+
+  it("rejects historical credential fields before trusting external evidence", () => {
+    const historical = base();
+    delete historical.authorizationCredential.validFrom;
+    historical.authorizationCredential.issuanceDate = "2026-11-28T10:00:00Z";
+    historical.authorizationCredential.proof = {
+      type: "Ed25519Signature2020", proofValue: "zTest",
+    };
+    expect(evaluateVcIssuerConformance(historical).reasonCodes)
+      .toContain("vc_issuer_credential_format_invalid");
+    const missingProofContext = base();
+    delete (missingProofContext.authorizationCredential.proof as { "@context"?: unknown })["@context"];
+    expect(evaluateVcIssuerConformance(missingProofContext).reasonCodes)
+      .toContain("vc_issuer_credential_format_invalid");
   });
 
   it("rejects self-reported expansion and missing status endpoints", () => {
