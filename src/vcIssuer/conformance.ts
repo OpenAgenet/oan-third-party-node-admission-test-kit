@@ -135,11 +135,21 @@ function currentCredentialEnvelope(credential: Record<string, unknown>): boolean
     && proof["@context"].length === contexts.length
     && proof["@context"].every((entry, index) => entry === contexts[index])
     && proof?.type === "DataIntegrityProof"
-    && proof?.cryptosuite === "eddsa-jcs-2022"
+    && validCredentialProofEncoding(proof)
     && proof?.proofPurpose === "assertionMethod"
     && typeof proof?.created === "string" && Number.isFinite(Date.parse(proof.created))
-    && typeof proof?.verificationMethod === "string"
-    && typeof proof?.proofValue === "string" && proof.proofValue.startsWith("z");
+    && typeof proof?.verificationMethod === "string";
+}
+
+function validCredentialProofEncoding(proof: Record<string, unknown> | undefined): boolean {
+  const suite = text(proof?.cryptosuite);
+  const value = text(proof?.proofValue);
+  if (!suite || !value) return false;
+  if (suite === "mldsa44-jcs-2024") {
+    return value.length === 3228 && /^u[A-Za-z0-9_-]+$/.test(value);
+  }
+  return (suite === "eddsa-jcs-2022" || suite === "oan-sm2-sm3-jcs-2026")
+    && /^z[1-9A-HJ-NP-Za-km-z]+$/.test(value) && value.length <= 1024;
 }
 
 function record(value: unknown): Record<string, unknown> | undefined {

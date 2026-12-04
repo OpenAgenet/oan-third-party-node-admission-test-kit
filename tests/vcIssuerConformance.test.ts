@@ -70,6 +70,24 @@ describe("VC Issuer admission conformance", () => {
     expect(evaluateVcIssuerConformance(subset)).toMatchObject({ conformant: true, reasonCodes: [] });
   });
 
+  it("accepts structurally valid ML-DSA-44 evidence only with independent verification", () => {
+    const input = base();
+    input.authorizationCredential.proof = {
+      "@context": ["https://www.w3.org/ns/credentials/v2", "https://www.openagenet.xyz/ns/credentials"],
+      type: "DataIntegrityProof",
+      cryptosuite: "mldsa44-jcs-2024",
+      created: "2026-11-28T10:00:00Z",
+      verificationMethod: "did:oan:Abc12:123456789ABCDEFGHJKLMNPQRSTUVWXY#key-mldsa44",
+      proofPurpose: "assertionMethod",
+      proofValue: `u${"A".repeat(3227)}`,
+    };
+    expect(evaluateVcIssuerConformance(input)).toMatchObject({ conformant: true, reasonCodes: [] });
+    input.verifiedEvidence.authorizationCredentialSignatureValid = false;
+    expect(evaluateVcIssuerConformance(input).reasonCodes).toContain("vc_issuer_credential_proof_invalid");
+    (input.authorizationCredential.proof as { proofValue: string }).proofValue = `u${"A".repeat(3226)}`;
+    expect(evaluateVcIssuerConformance(input).reasonCodes).toContain("vc_issuer_credential_format_invalid");
+  });
+
   it("rejects historical credential fields before trusting external evidence", () => {
     const historical = base();
     delete historical.authorizationCredential.validFrom;
