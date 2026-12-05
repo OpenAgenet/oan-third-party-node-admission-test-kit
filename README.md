@@ -1,27 +1,79 @@
 # OAN Third-party Node Admission Test Kit
 
-In addition to the existing Registrar and Discovery checks, the kit includes a black-box VC Issuer conformance evaluator. It verifies the dedicated role, governance-bound `authorizedCredentialTypes`, HTTPS status endpoint, subject and endpoint binding, operation isolation, offline admission behavior, and the independent validity of historical credentials. Its `verifiedEvidence` fields must come from the trusted VP, credential, grant, status, and governance verifiers in the test harness; values reported by the node under test are not acceptable evidence. Fixed positive and negative inputs are published under `fixtures/v1-alpha/vc-issuer/`.
+[English](README.md) | [简体中文](README.zh-CN.md)
 
-Run `npm run test:step4:local` from an OAN sibling-repository workspace to execute the deterministic Rust, TypeScript, Runtime, Gateway, Sidecar, Root, Registrar, Discovery, Trust Indexer, end-to-end demo, and third-party admission gates. Live PostgreSQL multi-replica, capacity, rolling-upgrade, and production canary gates remain environment-owned and are not represented as local successes.
+`oan-third-party-node-admission-test-kit` is the reproducible conformance package
+for evaluating OAN Registrar, Discovery, and third-party VC issuer nodes. It
+combines deterministic offline fixtures, black-box node checks, VP-admission
+cases, and binary PASS/FAIL reports that can be rerun by an independent testing
+service.
 
-Gateway and Sidecar lab cases that require the separate `oan-agent-integration-lab` fixture repository remain part of the environment integration gate; the local gate runs their self-contained library, boundary, outbound-presentation, and IPC tests explicitly.
+The kit separates three questions that are often conflated: whether the test
+implementation behaves deterministically, whether a deployed node conforms to
+the technical profile, and whether governance authorizes that node to join a
+particular OAN network. This repository supplies evidence for the first two;
+the final admission decision remains with the network's governance and Root.
 
-This repository provides the V1-alpha evaluation package for the OpenAgenet (OAN)
-third-party Registrar and Discovery node admission test kit. OpenAgenet (OAN)
-is an open infrastructure project for the Internet of Agents (IoA), and this
-package checks whether admission-test rules for multi-node Registrar and
-Discovery participation can be executed reproducibly.
+Fixed fixtures let reviewers reproduce protocol conclusions without production
+keys, a live blockchain, or private node access. Optional black-box profiles
+then apply the same requirements to configured HTTP endpoints while retaining
+the verified evidence produced by trusted test adapters rather than accepting a
+node's self-reported success fields.
 
-The current evaluation target is the test kit itself. An independent testing
-service can run the package without deploying OAN nodes, connecting to a
-blockchain, receiving private keys, or accessing production services. The
-package uses fixed offline fixtures, deterministic expected outputs, and
-binary PASS/FAIL requirement checks.
+The package is intended for node implementers, independent testing services,
+network operators, security reviewers, and release engineers. It can be used as
+a library, CLI, fixture bundle, formal requirement suite, or cross-repository
+gate in an OAN development workspace.
 
-Passing this package does not authorize any third-party node. It only shows
-that the test kit can execute the required technical rules, recognize positive
-and negative fixtures, redact sensitive evidence, and produce reproducible JSON
-and Markdown reports.
+## Current Capabilities
+
+- Registrar, Discovery, and third-party VC issuer conformance profiles
+- governance-bound role, subject, endpoint, and authorized-scope checks
+- authorized-domain syntax, hierarchy, coverage, and cardinality evaluation
+- DID Document, resource-package, VC, VP, and status binding checks
+- infrastructure admission challenges and VP verification cases
+- Ed25519, SM2, and ML-DSA-44 positive and negative admission fixtures
+- operation-isolation and historical-credential checks for VC issuers
+- deterministic offline fixture evaluation without production credentials
+- sensitive-evidence redaction and reproducible JSON/Markdown reports
+- a sibling-workspace gate covering protocol, services, Runtime, Gateway,
+  Sidecar, Trust Indexer, and end-to-end admission integration
+
+The Registrar profile checks node identity, Root authorization, authorized
+registration domains, registration package validation, controller bindings,
+credential issuance, status, and operation isolation. The Discovery profile
+checks authorized indexing domains, synchronization inputs, query and visibility
+rules, rejected material, and separation between governance and search results.
+
+The VC issuer profile adds the dedicated issuer role, governance-bound
+`authorizedCredentialTypes`, endpoint and subject binding, historical credential
+independence, offline behavior, and restrictions that stop an issuer from using
+Registrar or Discovery authority it does not possess.
+
+VP admission cases cover challenge freshness, holder and verifier binding,
+authorization VC type and scope, DID verification method, presentation suite,
+request digest, replay, expiry, governance state, and minimum claim projection.
+Positive and negative fixtures are available for the currently supported
+Ed25519, SM2, and ML-DSA-44 paths.
+
+The fixed evaluation engine validates provenance, deterministic generation,
+authorized-domain taxonomy, schema and signature shapes, expected error codes,
+redaction, repeatability, and report structure. A negative fixture passes only
+when the expected invalid condition is detected for the expected reason.
+
+The sibling-workspace gate builds and tests the actual Rust protocol and node
+services, TypeScript SDK and Runtime, Gateway, Sidecar, Trust Indexer, and
+end-to-end demonstration contracts. Environment-owned PostgreSQL replica,
+capacity, rolling-upgrade, and production canary evidence can be attached to a
+larger assessment without being fabricated by the offline package.
+
+The fixed V1-alpha package evaluates the published rule set without requiring a
+live blockchain or OAN production network. Live node admission remains an
+operator governance decision rather than an automatic result of this package.
+
+Run `npm run test:step4:local` from an OAN sibling-repository workspace for the
+cross-repository deterministic admission gate. Use the commands below for the
+self-contained fixture and report evaluation.
 
 Package name: `@openagenet/oan-third-party-node-admission-test-kit`.
 
